@@ -1,0 +1,45 @@
+.handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.vertical {
+  width: var(--vs-shell-gap);
+  height: 100%;
+  cursor: col-resize;
+}
+
+.horizontal {
+  width: 100%;
+  height: var(--vs-shell-gap);
+  cursor: row-resize;
+}
+
+.grip {
+  display: flex;
+  gap: 3px;
+  opacity: 0.45;
+  transition: opacity 120ms ease;
+}
+
+.vertical .grip {
+  flex-direction: column;
+}
+
+.horizontal .grip {
+  flex-direction: row;
+}
+
+.handle:hover .grip {
+  opacity: 0.9;
+}
+
+.dot {
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background-color: var(--vs-fg-muted);
+}

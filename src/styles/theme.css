@@ -10,8 +10,16 @@
   /* Borders & framing */
   --vs-border-subtle: #2b2b2b;
   --vs-shell-padding: 6px;
-  --vs-shell-gap: 6px;
+  --vs-shell-gap: 3px;
   --vs-panel-radius: 8px;
+
+  /* Region dimensions */
+  --vs-titlebar-height: 35px;
+  --vs-statusbar-height: 22px;
+  --vs-activitybar-width: 48px;
+  --vs-sidebar-width: 260px;
+  --vs-auxbar-width: 300px;
+  --vs-panel-height: 220px;
 
   /* Typography */
   --vs-fg-primary: #cccccc;

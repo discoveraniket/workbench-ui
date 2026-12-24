@@ -3,12 +3,95 @@
   flex-direction: column;
   width: 100vw;
   height: 100vh;
-  padding: var(--vs-shell-padding);
-  gap: var(--vs-shell-gap);
   overflow: hidden;
   background-color: var(--vs-bg-workbench);
   color: var(--vs-fg-primary);
   font-family: var(--vs-font-ui);
   font-size: var(--vs-font-size-ui);
   user-select: none;
+}
+
+.titleBar {
+  flex: 0 0 var(--vs-titlebar-height);
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background-color: var(--vs-bg-workbench);
+}
+
+.middleRow {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  width: 100%;
+  padding: 0 var(--vs-shell-padding);
+}
+
+.leftGroup {
+  flex: 0 0 calc(var(--vs-activitybar-width) + var(--vs-sidebar-width));
+  flex-direction: row;
+}
+
+.activityBar {
+  flex: 0 0 var(--vs-activitybar-width);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid var(--vs-border-subtle);
+}
+
+.primarySideBar {
+  flex: 1;
+  min-width: 0;
+}
+
+.centerColumn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.editorArea {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.editorContent {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.bottomPanel {
+  flex: 0 0 var(--vs-panel-height);
+  min-width: 0;
+  min-height: 0;
+}
+
+.panelContent {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.secondarySideBar {
+  flex: 0 0 var(--vs-auxbar-width);
+  min-width: 0;
+}
+
+.secondaryContent {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.statusBar {
+  flex: 0 0 var(--vs-statusbar-height);
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background-color: var(--vs-bg-workbench);
 }
