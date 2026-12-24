@@ -22,10 +22,10 @@ Create a reusable, non-functional UI template whose overall layout closely match
 
 - **Core:** React + TypeScript (reusable, importable UI library consumed by separate web and desktop apps).
 - **Build & Packaging:** Vite (Library Mode) with `vite-plugin-dts` for ESM/CJS output and type definitions; `react` and `react-dom` as `peerDependencies`.
-- **Styling & Theming:** CSS Modules + CSS custom properties (design tokens) for zero-lock-in theming and full visual control.
+- **Styling & Theming:** CSS Modules + CSS custom properties (design tokens in `src/styles/theme.css`) for zero-lock-in theming and full visual control.
 - **Layout Primitives:** `react-resizable-panels` for resizable workbench regions. Icons should be supplied via props/slots by consuming projects.
-- **Preview & Testing:** Vite dev playground (or Storybook) and Vitest + React Testing Library.
-- **Architecture:** Slot/prop-driven shell (`titleBar`, `activityBar`, `sidebar`, `editorArea`, `panel`, `statusBar`) with minimal presentation-only UI state. No domain logic, database, or OCR/backend code belongs in this repository.
+- **Preview & Testing:** Vite dev playground and Vitest + React Testing Library.
+- **Architecture:** Slot/prop-driven shell (`titleBar`, `activityBar`, `primarySideBar`, `editorArea`, `bottomPanel`, `secondarySideBar`, `statusBar`) with minimal presentation-only UI state. No domain logic, database, or OCR/backend code belongs in this repository.
 
 ## Out of Scope
 
