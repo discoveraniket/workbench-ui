@@ -1,0 +1,14 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  padding: var(--vs-shell-padding);
+  gap: var(--vs-shell-gap);
+  overflow: hidden;
+  background-color: var(--vs-bg-workbench);
+  color: var(--vs-fg-primary);
+  font-family: var(--vs-font-ui);
+  font-size: var(--vs-font-size-ui);
+  user-select: none;
+}
