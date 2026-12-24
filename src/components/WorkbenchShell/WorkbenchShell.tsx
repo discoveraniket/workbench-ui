@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Group, Panel } from 'react-resizable-panels';
 import { PaneCard } from '../PaneCard';
 import { ResizeHandle } from '../ResizeHandle';
 import styles from './WorkbenchShell.module.css';
@@ -32,32 +33,42 @@ export function WorkbenchShell({
     <div className={rootClassName}>
       <header className={styles.titleBar}>{titleBar}</header>
 
-      <div className={styles.middleRow}>
-        <PaneCard variant="surface" className={styles.leftGroup}>
-          <nav className={styles.activityBar}>{activityBar}</nav>
-          <aside className={styles.primarySideBar}>{primarySideBar}</aside>
-        </PaneCard>
+      <Group orientation="horizontal" className={styles.middleRow}>
+        <Panel defaultSize="20%" minSize="12%" maxSize="45%">
+          <PaneCard variant="surface" className={styles.panelFill}>
+            <nav className={styles.activityBar}>{activityBar}</nav>
+            <aside className={styles.primarySideBar}>{primarySideBar}</aside>
+          </PaneCard>
+        </Panel>
 
         <ResizeHandle orientation="vertical" />
 
-        <div className={styles.centerColumn}>
-          <PaneCard variant="editor" className={styles.editorArea}>
-            <main className={styles.editorContent}>{editorArea}</main>
-          </PaneCard>
+        <Panel minSize="25%">
+          <Group orientation="vertical" className={styles.centerColumn}>
+            <Panel defaultSize="72%" minSize="20%">
+              <PaneCard variant="editor" className={styles.panelFill}>
+                <main className={styles.editorContent}>{editorArea}</main>
+              </PaneCard>
+            </Panel>
 
-          <ResizeHandle orientation="horizontal" />
+            <ResizeHandle orientation="horizontal" />
 
-          <PaneCard variant="surface" className={styles.bottomPanel}>
-            <section className={styles.panelContent}>{bottomPanel}</section>
-          </PaneCard>
-        </div>
+            <Panel defaultSize="28%" minSize="10%">
+              <PaneCard variant="surface" className={styles.panelFill}>
+                <section className={styles.panelContent}>{bottomPanel}</section>
+              </PaneCard>
+            </Panel>
+          </Group>
+        </Panel>
 
         <ResizeHandle orientation="vertical" />
 
-        <PaneCard variant="surface" className={styles.secondarySideBar}>
-          <aside className={styles.secondaryContent}>{secondarySideBar}</aside>
-        </PaneCard>
-      </div>
+        <Panel defaultSize="20%" minSize="12%" maxSize="45%">
+          <PaneCard variant="surface" className={styles.panelFill}>
+            <aside className={styles.secondaryContent}>{secondarySideBar}</aside>
+          </PaneCard>
+        </Panel>
+      </Group>
 
       <footer className={styles.statusBar}>{statusBar}</footer>
     </div>

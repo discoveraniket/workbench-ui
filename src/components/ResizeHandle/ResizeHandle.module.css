@@ -3,6 +3,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  outline: none;
   user-select: none;
 }
 
@@ -33,8 +34,10 @@
   flex-direction: row;
 }
 
-.handle:hover .grip {
-  opacity: 0.9;
+.handle:hover .grip,
+.handle[data-separator='hover'] .grip,
+.handle[data-separator='active'] .grip {
+  opacity: 1;
 }
 
 .dot {

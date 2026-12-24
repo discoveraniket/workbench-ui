@@ -1,3 +1,4 @@
+import { Separator } from 'react-resizable-panels';
 import styles from './ResizeHandle.module.css';
 
 export type ResizeHandleOrientation = 'vertical' | 'horizontal';
@@ -16,16 +17,12 @@ export function ResizeHandle({
     .join(' ');
 
   return (
-    <div
-      className={classes}
-      role="separator"
-      aria-orientation={orientation}
-    >
+    <Separator className={classes}>
       <span className={styles.grip} aria-hidden="true">
         <span className={styles.dot} />
         <span className={styles.dot} />
         <span className={styles.dot} />
       </span>
-    </div>
+    </Separator>
   );
 }
