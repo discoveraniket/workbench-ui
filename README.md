@@ -32,6 +32,28 @@ Import components from `vs-ui` (`src/index.ts`):
 
 Design tokens live in `src/styles/theme.css` (`dist/theme.css` when consumed as a package).
 
+## Usage Example
+
+```tsx
+import { WorkbenchShell } from 'vs-ui';
+import 'vs-ui/theme.css';
+import 'vs-ui/style.css';
+
+export function MyApp() {
+  return (
+    <WorkbenchShell
+      primarySideBar={<MySidebar />}
+      editorArea={<MyEditor />}
+      showSecondarySideBar={false}
+      showBottomPanel={false}
+      layout={{
+        primarySideBar: { defaultSize: '22%', minSize: 180, maxSize: '40%' },
+      }}
+    />
+  );
+}
+```
+
 ## Documentation
 
 - [AGENTS.md](AGENTS.md) — rules, commands, and critical library notes for AI coding agents

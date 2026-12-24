@@ -8,4 +8,8 @@ export type {
 } from './components/ResizeHandle';
 
 export { WorkbenchShell } from './components/WorkbenchShell';
-export type { WorkbenchShellProps } from './components/WorkbenchShell';
+export type {
+  WorkbenchLayoutConfig,
+  WorkbenchPaneSize,
+  WorkbenchShellProps,
+} from './components/WorkbenchShell';

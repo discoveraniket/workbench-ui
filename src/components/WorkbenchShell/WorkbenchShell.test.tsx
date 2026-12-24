@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { WorkbenchShell } from './WorkbenchShell';
 
 describe('WorkbenchShell', () => {
-  it('renders all regions cleanly with no visible default text', () => {
+  it('renders all regions by default with no visible default text', () => {
     const { container } = render(<WorkbenchShell />);
 
     expect(container.textContent).toBe('');
@@ -14,6 +14,7 @@ describe('WorkbenchShell', () => {
     expect(screen.getByLabelText('Bottom panel')).toBeInTheDocument();
     expect(screen.getByLabelText('Secondary side bar')).toBeInTheDocument();
     expect(screen.getByLabelText('Status bar')).toBeInTheDocument();
+    expect(screen.getAllByRole('separator')).toHaveLength(3);
   });
 
   it('renders all seven slot props when provided', () => {
@@ -36,5 +37,79 @@ describe('WorkbenchShell', () => {
     expect(screen.getByText('Panel slot')).toBeInTheDocument();
     expect(screen.getByText('Secondary slot')).toBeInTheDocument();
     expect(screen.getByText('Status slot')).toBeInTheDocument();
+  });
+
+  it('hides optional regions and their resize handles when set to false', () => {
+    render(
+      <WorkbenchShell
+        showTitleBar={false}
+        showActivityBar={false}
+        showBottomPanel={false}
+        showSecondarySideBar={false}
+        showStatusBar={false}
+        secondarySideBar={<span>Hidden right</span>}
+        bottomPanel={<span>Hidden bottom</span>}
+      />
+    );
+
+    expect(screen.queryByLabelText('Title bar')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Activity bar')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Primary side bar')).toBeInTheDocument();
+    expect(screen.getByLabelText('Editor area')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Bottom panel')).not.toBeInTheDocument();
+    expect(
+      screen.queryByLabelText('Secondary side bar')
+    ).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Status bar')).not.toBeInTheDocument();
+    expect(screen.queryByText('Hidden right')).not.toBeInTheDocument();
+    expect(screen.queryByText('Hidden bottom')).not.toBeInTheDocument();
+    expect(screen.getAllByRole('separator')).toHaveLength(1);
+  });
+
+  it('renders a standalone activity bar rail with no separators when sidebars and bottom panel are hidden', () => {
+    render(
+      <WorkbenchShell
+        activityBar={<span>Rail icon</span>}
+        showPrimarySideBar={false}
+        showBottomPanel={false}
+        showSecondarySideBar={false}
+      />
+    );
+
+    expect(screen.getByLabelText('Activity bar')).toBeInTheDocument();
+    expect(screen.getByText('Rail icon')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Primary side bar')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Editor area')).toBeInTheDocument();
+    expect(screen.queryAllByRole('separator')).toHaveLength(0);
+  });
+
+  it('supports toggling regions on and off dynamically and custom layout config', () => {
+    const { rerender } = render(
+      <WorkbenchShell
+        showSecondarySideBar={false}
+        layout={{
+          primarySideBar: { defaultSize: '25%', minSize: 180, maxSize: '40%' },
+          editorArea: { defaultSize: '70%', minSize: '25%' },
+          bottomPanel: { defaultSize: '30%', minSize: 120 },
+          centerColumn: { minSize: '30%' },
+        }}
+      />
+    );
+
+    expect(
+      screen.queryByLabelText('Secondary side bar')
+    ).not.toBeInTheDocument();
+    expect(screen.getAllByRole('separator')).toHaveLength(2);
+
+    rerender(
+      <WorkbenchShell
+        showSecondarySideBar
+        secondarySideBar={<span>Right panel</span>}
+      />
+    );
+
+    expect(screen.getByLabelText('Secondary side bar')).toBeInTheDocument();
+    expect(screen.getByText('Right panel')).toBeInTheDocument();
+    expect(screen.getAllByRole('separator')).toHaveLength(3);
   });
 });
