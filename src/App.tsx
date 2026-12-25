@@ -95,6 +95,15 @@ export function App() {
       showPrimarySideBar={showPrimarySideBar}
       showBottomPanel={showBottomPanel}
       showSecondarySideBar={showSecondarySideBar}
+      onPrimarySideBarCollapseChange={(collapsed) => {
+        if (collapsed) setShowPrimarySideBar(false);
+      }}
+      onBottomPanelCollapseChange={(collapsed) => {
+        if (collapsed) setShowBottomPanel(false);
+      }}
+      onSecondarySideBarCollapseChange={(collapsed) => {
+        if (collapsed) setShowSecondarySideBar(false);
+      }}
       titleBar={
         <div
           style={{

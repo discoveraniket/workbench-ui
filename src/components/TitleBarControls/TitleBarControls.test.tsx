@@ -24,7 +24,7 @@ describe('TitleBarControls', () => {
     });
 
     expect(leftBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(rightBtn).not.toHaveAttribute('aria-pressed');
+    expect(rightBtn).toHaveAttribute('aria-pressed', 'false');
     expect(
       screen.queryByRole('button', { name: 'Toggle bottom panel' })
     ).not.toBeInTheDocument();

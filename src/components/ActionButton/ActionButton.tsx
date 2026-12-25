@@ -46,7 +46,7 @@ export function ActionButton({
       {...rest}
       type={type}
       aria-label={label}
-      aria-pressed={active || undefined}
+      aria-pressed={rest['aria-pressed'] ?? (active || undefined)}
       title={title ?? label}
       className={classes}
     >

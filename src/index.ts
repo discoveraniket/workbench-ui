@@ -53,6 +53,7 @@ export type { TitleBarControlsProps } from './components/TitleBarControls';
 export { WorkbenchShell } from './components/WorkbenchShell';
 export type {
   WorkbenchLayoutConfig,
+  WorkbenchMaximizedPane,
   WorkbenchPaneSize,
   WorkbenchShellProps,
 } from './components/WorkbenchShell';

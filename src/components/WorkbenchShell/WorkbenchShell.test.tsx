@@ -112,4 +112,40 @@ describe('WorkbenchShell', () => {
     expect(screen.getByText('Right panel')).toBeInTheDocument();
     expect(screen.getAllByRole('separator')).toHaveLength(3);
   });
+
+  it('maximizes the bottom panel by hiding the editor area and horizontal handle', () => {
+    render(
+      <WorkbenchShell
+        maximizedPane="bottomPanel"
+        editorArea={<span>Hidden editor</span>}
+        bottomPanel={<span>Max bottom</span>}
+      />
+    );
+
+    expect(screen.queryByLabelText('Editor area')).not.toBeInTheDocument();
+    expect(screen.queryByText('Hidden editor')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Bottom panel')).toBeInTheDocument();
+    expect(screen.getByText('Max bottom')).toBeInTheDocument();
+    expect(screen.getAllByRole('separator')).toHaveLength(2);
+  });
+
+  it('maximizes the secondary side bar by hiding other middle-row regions', () => {
+    render(
+      <WorkbenchShell
+        maximizedPane="secondarySideBar"
+        primarySideBar={<span>Hidden left</span>}
+        editorArea={<span>Hidden editor</span>}
+        bottomPanel={<span>Hidden bottom</span>}
+        secondarySideBar={<span>Max right</span>}
+      />
+    );
+
+    expect(screen.queryByLabelText('Activity bar')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Primary side bar')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Editor area')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Bottom panel')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Secondary side bar')).toBeInTheDocument();
+    expect(screen.getByText('Max right')).toBeInTheDocument();
+    expect(screen.queryAllByRole('separator')).toHaveLength(0);
+  });
 });

@@ -40,6 +40,16 @@
   opacity: 1;
 }
 
+.hideGrip .grip {
+  opacity: 0;
+}
+
+.hideGrip:hover .grip,
+.hideGrip[data-separator='hover'] .grip,
+.hideGrip[data-separator='active'] .grip {
+  opacity: 0.9;
+}
+
 .dot {
   width: 2px;
   height: 2px;

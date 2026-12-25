@@ -8,6 +8,12 @@ export type ResizeHandleOrientation = 'vertical' | 'horizontal';
 export interface ResizeHandleProps {
   /** Axis the handle spans (`vertical` for left/right panes, `horizontal` for top/bottom panes). */
   orientation?: ResizeHandleOrientation;
+  /** Hides the 3-dot grip when the adjacent pane is collapsed. */
+  hideGrip?: boolean;
+  /** Optional handler invoked on double-click (e.g. reset adjacent pane to default size). */
+  onDoubleClick?: () => void;
+  /** Optional tooltip text for the resize handle. */
+  title?: string;
   /** Optional additional CSS class name merged onto the separator element. */
   className?: string;
 }
@@ -18,14 +24,22 @@ export interface ResizeHandleProps {
  */
 export function ResizeHandle({
   orientation = 'vertical',
+  hideGrip = false,
+  onDoubleClick,
+  title,
   className,
 }: ResizeHandleProps) {
-  const classes = [styles.handle, styles[orientation], className]
+  const classes = [
+    styles.handle,
+    styles[orientation],
+    hideGrip ? styles.hideGrip : '',
+    className,
+  ]
     .filter(Boolean)
     .join(' ');
 
   return (
-    <Separator className={classes}>
+    <Separator className={classes} onDoubleClick={onDoubleClick} title={title}>
       <span className={styles.grip} aria-hidden="true">
         <span className={styles.dot} />
         <span className={styles.dot} />
