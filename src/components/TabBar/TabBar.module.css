@@ -1,0 +1,206 @@
+.bar {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 8px;
+  height: var(--vs-tabbar-height);
+  padding: 0 8px 0 0;
+  flex-shrink: 0;
+  background-color: var(--vs-bg-tabbar);
+  user-select: none;
+}
+
+.editor {
+  --vs-tab-active-bg: var(--vs-bg-editor);
+}
+
+.panel {
+  --vs-tab-active-bg: var(--vs-bg-surface);
+}
+
+.tabsArea {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  flex: 1;
+  min-width: 0;
+  overflow: visible;
+}
+
+.tabList {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border-radius: var(--vs-radius-md) var(--vs-radius-md) 0 0;
+  color: var(--vs-fg-muted);
+  transition: color 100ms ease;
+}
+
+.tab:hover {
+  color: var(--vs-fg-primary);
+}
+
+.tab:not(.active) + .tab:not(.active)::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 16px;
+  background-color: var(--vs-bg-active);
+  pointer-events: none;
+}
+
+.active {
+  z-index: 1;
+  background-color: var(--vs-tab-active-bg);
+  color: var(--vs-fg-active);
+}
+
+.active::before,
+.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: var(--vs-radius-md);
+  height: var(--vs-radius-md);
+  pointer-events: none;
+}
+
+.active::before {
+  left: calc(var(--vs-radius-md) * -1);
+  background: radial-gradient(
+    circle at 0 0,
+    transparent calc(var(--vs-radius-md) - 0.5px),
+    var(--vs-tab-active-bg) var(--vs-radius-md)
+  );
+}
+
+.active::after {
+  right: calc(var(--vs-radius-md) * -1);
+  background: radial-gradient(
+    circle at 100% 0,
+    transparent calc(var(--vs-radius-md) - 0.5px),
+    var(--vs-tab-active-bg) var(--vs-radius-md)
+  );
+}
+
+.active:first-child::before {
+  display: none;
+}
+
+.active:hover {
+  color: var(--vs-fg-active);
+}
+
+.tabButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--vs-radius-md) var(--vs-radius-md) 0 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--vs-font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tabButton:focus-visible {
+  outline: 1px solid var(--vs-accent);
+  outline-offset: -2px;
+}
+
+.tabButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tabIcon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.tabLabel {
+  white-space: nowrap;
+}
+
+.dirtyDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--vs-fg-primary);
+  flex-shrink: 0;
+}
+
+.closeTabButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  margin-left: -6px;
+  padding: 0;
+  border: none;
+  border-radius: var(--vs-radius-sm);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.closeTabButton:hover {
+  background-color: var(--vs-bg-hover);
+}
+
+.overflowTrigger {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 2px;
+  flex-shrink: 0;
+}
+
+.measureStrip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  visibility: hidden;
+  pointer-events: none;
+  height: 0;
+  overflow: hidden;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.divider {
+  width: 1px;
+  height: 14px;
+  margin: 0 2px;
+  background-color: var(--vs-border-subtle);
+  flex-shrink: 0;
+}

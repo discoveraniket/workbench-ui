@@ -4,6 +4,12 @@ export type {
   ActionButtonSize,
 } from './components/ActionButton';
 
+export { ActivityBar, ActivityBarItem } from './components/ActivityBar';
+export type {
+  ActivityBarItemProps,
+  ActivityBarProps,
+} from './components/ActivityBar';
+
 export { OverflowMenu } from './components/OverflowMenu';
 export type {
   OverflowMenuItem,
@@ -21,6 +27,13 @@ export type {
   ResizeHandleProps,
   ResizeHandleOrientation,
 } from './components/ResizeHandle';
+
+export { TabBar } from './components/TabBar';
+export type {
+  TabBarItem,
+  TabBarProps,
+  TabBarVariant,
+} from './components/TabBar';
 
 export { TitleBarControls } from './components/TitleBarControls';
 export type { TitleBarControlsProps } from './components/TitleBarControls';
