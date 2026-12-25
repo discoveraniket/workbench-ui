@@ -32,6 +32,18 @@ Import components from `vs-ui` (`src/index.ts`):
 
 Design tokens live in `src/styles/theme.css` (`dist/theme.css` when consumed as a package).
 
+## Installing in Another Project
+
+Build `dist/` first (`npm run build` inside `VS_UI`), then install it in the consuming React 18/19 project:
+
+```bash
+# Local folder
+npm install ../VS_UI
+
+# Or from Git
+npm install git+https://github.com/<your-user>/VS_UI.git
+```
+
 ## Usage Example
 
 ```tsx
@@ -51,6 +63,19 @@ export function MyApp() {
       }}
     />
   );
+}
+```
+
+## Theming
+
+Override any `--vs-*` custom property from `src/styles/theme.css` **after** importing `vs-ui/theme.css`:
+
+```css
+:root {
+  --vs-bg-workbench: #111111;
+  --vs-bg-editor: #1a1a1a;
+  --vs-border-subtle: #333333;
+  --vs-panel-radius: 6px;
 }
 ```
 
