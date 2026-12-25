@@ -26,9 +26,17 @@ npm run dev
 
 Import components from `vs-ui` (`src/index.ts`):
 
-- **`WorkbenchShell`** — Full-viewport VS Code-style shell with optional slots (`titleBar`, `activityBar`, `primarySideBar`, `editorArea`, `bottomPanel`, `secondarySideBar`, `statusBar`) and draggable panes powered by `react-resizable-panels` v4.
+- **`WorkbenchShell`** — Full-viewport VS Code-style shell with optional slots (`titleBar`, `activityBar`, `primarySideBar`, `editorArea`, `bottomPanel`, `secondarySideBar`, `statusBar`), visibility flags (`show*`), `layout` sizing config, and draggable panes powered by `react-resizable-panels` v4.
 - **`PaneCard`** — Reusable rounded, bordered surface container (`variant="surface" | "editor"`).
 - **`ResizeHandle`** — Presentation wrapper around `react-resizable-panels` v4 `Separator` with a subtle 3-dot grip (`orientation="vertical" | "horizontal"`).
+- **`ActionButton`** — Compact square icon button (`size="sm" | "md"`) for toolbars and pane headers.
+- **`OverflowMenu`** — Reusable `...` dropdown menu trigger with outside-click and `Escape` dismissal.
+- **`PaneHeader`** — Reusable pane header with title slot, actions, `...` menu, vertical divider, maximize, and close controls.
+- **`TitleBarControls`** — Right-aligned title bar layout toggles (`PanelLeft`, `PanelBottom`, `PanelRight`).
+- **`TabBar`** — Centralized horizontal tab strip with concave active tabs, inactive `|` dividers, `ResizeObserver` inline overflow menu, and right-side panel controls.
+- **`ActivityBar` / `ActivityBarItem`** — Vertical icon rail split into top/bottom groups with rounded active highlight and badge support.
+- **`CollapsibleSection`** — Uncontrolled or controlled accordion section for sidebars.
+- **`StatusBar` / `StatusBarItem`** — Compact full-width status bar split into left and right item groups.
 
 Design tokens live in `src/styles/theme.css` (`dist/theme.css` when consumed as a package).
 

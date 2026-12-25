@@ -2,7 +2,9 @@ import { useState, type CSSProperties } from 'react';
 import { Columns2, LayoutGrid, Plus, Settings, UserCircle } from 'lucide-react';
 import { ActionButton } from './components/ActionButton';
 import { ActivityBar, ActivityBarItem } from './components/ActivityBar';
+import { CollapsibleSection } from './components/CollapsibleSection';
 import { PaneHeader } from './components/PaneHeader';
+import { StatusBar, StatusBarItem } from './components/StatusBar';
 import { TabBar } from './components/TabBar';
 import { TitleBarControls } from './components/TitleBarControls';
 import { WorkbenchShell } from './components/WorkbenchShell';
@@ -62,14 +64,31 @@ function PanelLabel({ text }: { text: string }) {
   return <div style={placeholderLabelStyle}>{`<-${text}->`}</div>;
 }
 
+interface ActivityViewConfig {
+  id: string;
+  label: string;
+  badge?: number;
+  withSections?: boolean;
+}
+
+const activityViews: ActivityViewConfig[] = [
+  { id: 'ico1', label: 'ico1', withSections: true },
+  { id: 'ico2', label: 'ico2' },
+  { id: 'ico3', label: 'ico3', badge: 3 },
+  { id: 'ico4', label: 'ico4' },
+];
+
 export function App() {
   const [showPrimarySideBar, setShowPrimarySideBar] = useState(true);
   const [showBottomPanel, setShowBottomPanel] = useState(true);
   const [showSecondarySideBar, setShowSecondarySideBar] = useState(true);
-  const [activeRail, setActiveRail] = useState('ico1');
+  const [activeRail, setActiveRail] = useState(activityViews[0].id);
   const [activeEditorTab, setActiveEditorTab] = useState('ed-1');
   const [activeBottomTab, setActiveBottomTab] = useState('bm-1');
   const [activeRightTab, setActiveRightTab] = useState('rt-1');
+
+  const activeView =
+    activityViews.find((view) => view.id === activeRail) ?? activityViews[0];
 
   return (
     <WorkbenchShell
@@ -127,35 +146,16 @@ export function App() {
       }
       activityBar={
         <ActivityBar
-          top={
-            <>
-              <ActivityBarItem
-                label="ico1"
-                icon={<span style={iconTextStyle}>ico1</span>}
-                active={activeRail === 'ico1'}
-                onClick={() => setActiveRail('ico1')}
-              />
-              <ActivityBarItem
-                label="ico2"
-                icon={<span style={iconTextStyle}>ico2</span>}
-                active={activeRail === 'ico2'}
-                onClick={() => setActiveRail('ico2')}
-              />
-              <ActivityBarItem
-                label="ico3"
-                icon={<span style={iconTextStyle}>ico3</span>}
-                badge={3}
-                active={activeRail === 'ico3'}
-                onClick={() => setActiveRail('ico3')}
-              />
-              <ActivityBarItem
-                label="ico4"
-                icon={<span style={iconTextStyle}>ico4</span>}
-                active={activeRail === 'ico4'}
-                onClick={() => setActiveRail('ico4')}
-              />
-            </>
-          }
+          top={activityViews.map((view) => (
+            <ActivityBarItem
+              key={view.id}
+              label={view.label}
+              icon={<span style={iconTextStyle}>{view.label}</span>}
+              badge={view.badge}
+              active={activeRail === view.id}
+              onClick={() => setActiveRail(view.id)}
+            />
+          ))}
           bottom={
             <>
               <ActivityBarItem
@@ -172,8 +172,27 @@ export function App() {
       }
       primarySideBar={
         <div style={panelColumnStyle}>
-          <PaneHeader title="Primary Side Bar" menuItems={sampleMenuItems} />
-          <PanelLabel text="Primary Side Bar" />
+          <PaneHeader title={activeView.label} menuItems={sampleMenuItems} />
+          {activeView.withSections ? (
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+              <CollapsibleSection
+                title="Section 1"
+                badge={2}
+                defaultOpen
+                bordered={false}
+                actions={
+                  <ActionButton label="Add item" icon={<Plus size={12} />} />
+                }
+              >
+                <PanelLabel text={`${activeView.label} Side Panel`} />
+              </CollapsibleSection>
+              <div style={{ flex: 1 }} />
+              <CollapsibleSection title="Section 2" />
+              <CollapsibleSection title="Section 3" />
+            </div>
+          ) : (
+            <PanelLabel text={`${activeView.label} Side Panel`} />
+          )}
         </div>
       }
       editorArea={
@@ -231,6 +250,26 @@ export function App() {
           />
           <PanelLabel text="Secondary Side Bar" />
         </div>
+      }
+      statusBar={
+        <StatusBar
+          left={
+            <>
+              <StatusBarItem label="Status 1" onClick={() => {}}>
+                Status 1
+              </StatusBarItem>
+              <StatusBarItem>0 / 0</StatusBarItem>
+            </>
+          }
+          right={
+            <>
+              <StatusBarItem label="Status 2" onClick={() => {}}>
+                Status 2
+              </StatusBarItem>
+              <StatusBarItem>Info</StatusBarItem>
+            </>
+          }
+        />
       }
     />
   );

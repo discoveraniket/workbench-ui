@@ -10,6 +10,9 @@ export type {
   ActivityBarProps,
 } from './components/ActivityBar';
 
+export { CollapsibleSection } from './components/CollapsibleSection';
+export type { CollapsibleSectionProps } from './components/CollapsibleSection';
+
 export { OverflowMenu } from './components/OverflowMenu';
 export type {
   OverflowMenuItem,
@@ -27,6 +30,12 @@ export type {
   ResizeHandleProps,
   ResizeHandleOrientation,
 } from './components/ResizeHandle';
+
+export { StatusBar, StatusBarItem } from './components/StatusBar';
+export type {
+  StatusBarItemProps,
+  StatusBarProps,
+} from './components/StatusBar';
 
 export { TabBar } from './components/TabBar';
 export type {
