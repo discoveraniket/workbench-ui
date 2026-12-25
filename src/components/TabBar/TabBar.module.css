@@ -183,24 +183,3 @@
   height: 0;
   overflow: hidden;
 }
-
-.controls {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-}
-
-.group {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-
-.divider {
-  width: 1px;
-  height: 14px;
-  margin: 0 2px;
-  background-color: var(--vs-border-subtle);
-  flex-shrink: 0;
-}

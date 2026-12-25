@@ -31,7 +31,8 @@ Import components from `vs-ui` (`src/index.ts`):
 - **`ResizeHandle`** — Presentation wrapper around `react-resizable-panels` v4 `Separator` with a subtle 3-dot grip (`orientation="vertical" | "horizontal"`).
 - **`ActionButton`** — Compact square icon button (`size="sm" | "md"`) for toolbars and pane headers.
 - **`OverflowMenu`** — Reusable `...` dropdown menu trigger with outside-click and `Escape` dismissal.
-- **`PaneHeader`** — Reusable pane header with title slot, actions, `...` menu, vertical divider, maximize, and close controls.
+- **`PaneControls`** — Shared right-side action group (`actions`, `...` menu, vertical divider, maximize, close) used by `PaneHeader` and `TabBar`.
+- **`PaneHeader`** — Reusable pane header with title slot and `PaneControls`.
 - **`TitleBarControls`** — Right-aligned title bar layout toggles (`PanelLeft`, `PanelBottom`, `PanelRight`).
 - **`TabBar`** — Centralized horizontal tab strip with concave active tabs, inactive `|` dividers, `ResizeObserver` inline overflow menu, and right-side panel controls.
 - **`ActivityBar` / `ActivityBarItem`** — Vertical icon rail split into top/bottom groups with rounded active highlight and badge support.

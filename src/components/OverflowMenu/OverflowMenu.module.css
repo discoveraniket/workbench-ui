@@ -57,7 +57,7 @@
 
 .menuItem:hover:not(:disabled) {
   background-color: var(--vs-accent);
-  color: #ffffff;
+  color: var(--vs-fg-active);
 }
 
 .menuItem:focus-visible {

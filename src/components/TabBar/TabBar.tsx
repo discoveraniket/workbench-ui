@@ -7,9 +7,9 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { Maximize2, Minimize2, X } from 'lucide-react';
-import { ActionButton } from '../ActionButton';
+import { X } from 'lucide-react';
 import { OverflowMenu, type OverflowMenuItem } from '../OverflowMenu';
+import { PaneControls, type PaneControlsProps } from '../PaneControls';
 import styles from './TabBar.module.css';
 
 const OVERFLOW_TRIGGER_WIDTH = 28;
@@ -34,7 +34,7 @@ export interface TabBarItem {
 export type TabBarVariant = 'editor' | 'panel';
 
 /** Props for {@link TabBar}. */
-export interface TabBarProps {
+export interface TabBarProps extends Omit<PaneControlsProps, 'className'> {
   /** Ordered list of tabs to display. */
   items: TabBarItem[];
   /** Currently active tab ID. */
@@ -45,18 +45,6 @@ export interface TabBarProps {
   onCloseTab?: (id: string) => void;
   /** Matches the active tab background to the pane body below it. Defaults to `'panel'`. */
   variant?: TabBarVariant;
-  /** Local action buttons rendered on the right before the overflow menu. */
-  actions?: ReactNode;
-  /** Items for the right-side panel `...` overflow menu. */
-  menuItems?: OverflowMenuItem[];
-  /** Accessible label for the right-side overflow menu. Defaults to `'More actions'`. */
-  menuLabel?: string;
-  /** Reflects maximized state when `onToggleMaximize` is provided. */
-  isMaximized?: boolean;
-  /** Shows a maximize/restore button when provided. */
-  onToggleMaximize?: () => void;
-  /** Shows a close (`×`) panel button when provided. */
-  onClose?: () => void;
   /** Accessible label for the `tablist`. Defaults to `'Tabs'`. */
   ariaLabel?: string;
   /** Optional additional CSS class name merged onto the root element. */
@@ -156,10 +144,6 @@ export function TabBar({
     [overflowItems, onSelect]
   );
 
-  const hasMenu = Boolean(menuItems && menuItems.length > 0);
-  const hasLocalActions = Boolean(actions) || hasMenu;
-  const hasPaneControls = Boolean(onToggleMaximize) || Boolean(onClose);
-
   const rootClasses = [styles.bar, styles[variant], className]
     .filter(Boolean)
     .join(' ');
@@ -247,47 +231,14 @@ export function TabBar({
         </div>
       </div>
 
-      {(hasLocalActions || hasPaneControls) && (
-        <div className={styles.controls}>
-          {hasLocalActions && (
-            <div className={styles.group}>
-              {actions}
-              {hasMenu && menuItems && (
-                <OverflowMenu items={menuItems} label={menuLabel} />
-              )}
-            </div>
-          )}
-
-          {hasLocalActions && hasPaneControls && (
-            <span className={styles.divider} aria-hidden="true" />
-          )}
-
-          {hasPaneControls && (
-            <div className={styles.group}>
-              {onToggleMaximize && (
-                <ActionButton
-                  label={isMaximized ? 'Restore panel size' : 'Maximize panel'}
-                  icon={
-                    isMaximized ? (
-                      <Minimize2 size={14} />
-                    ) : (
-                      <Maximize2 size={14} />
-                    )
-                  }
-                  onClick={onToggleMaximize}
-                />
-              )}
-              {onClose && (
-                <ActionButton
-                  label="Close panel"
-                  icon={<X size={14} />}
-                  onClick={onClose}
-                />
-              )}
-            </div>
-          )}
-        </div>
-      )}
+      <PaneControls
+        actions={actions}
+        menuItems={menuItems}
+        menuLabel={menuLabel}
+        isMaximized={isMaximized}
+        onToggleMaximize={onToggleMaximize}
+        onClose={onClose}
+      />
     </div>
   );
 }

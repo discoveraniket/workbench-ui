@@ -22,6 +22,9 @@ export type {
 export { PaneCard } from './components/PaneCard';
 export type { PaneCardProps, PaneCardVariant } from './components/PaneCard';
 
+export { PaneControls } from './components/PaneControls';
+export type { PaneControlsProps } from './components/PaneControls';
+
 export { PaneHeader } from './components/PaneHeader';
 export type { PaneHeaderProps } from './components/PaneHeader';
 
