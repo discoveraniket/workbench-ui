@@ -1,0 +1,49 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: var(--vs-pane-header-height);
+  padding: 0 8px 0 12px;
+  flex-shrink: 0;
+  color: var(--vs-fg-primary);
+  font-size: 12px;
+  font-weight: 500;
+  user-select: none;
+}
+
+.bordered {
+  border-bottom: 1px solid var(--vs-border-subtle);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.divider {
+  width: 1px;
+  height: 14px;
+  margin: 0 2px;
+  background-color: var(--vs-border-subtle);
+  flex-shrink: 0;
+}

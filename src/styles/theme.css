@@ -15,8 +15,19 @@
 
   /* Fixed chrome dimensions (resizable pane ratios live in WorkbenchShell.tsx) */
   --vs-titlebar-height: 35px;
+  --vs-pane-header-height: 35px;
   --vs-statusbar-height: 22px;
   --vs-activitybar-width: 48px;
+
+  /* Interactive states & overlays */
+  --vs-bg-hover: rgba(255, 255, 255, 0.08);
+  --vs-bg-active: rgba(255, 255, 255, 0.14);
+  --vs-bg-menu: #252526;
+  --vs-border-menu: #454545;
+  --vs-shadow-menu: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --vs-accent: #0078d4;
+  --vs-radius-sm: 4px;
+  --vs-radius-md: 6px;
 
   /* Typography */
   --vs-fg-primary: #cccccc;

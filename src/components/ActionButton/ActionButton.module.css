@@ -1,0 +1,49 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--vs-radius-sm);
+  background: transparent;
+  color: var(--vs-fg-muted);
+  cursor: pointer;
+  transition:
+    background-color 100ms ease,
+    color 100ms ease;
+}
+
+.sm {
+  width: 22px;
+  height: 22px;
+}
+
+.md {
+  width: 28px;
+  height: 28px;
+}
+
+.button:hover:not(:disabled) {
+  background-color: var(--vs-bg-hover);
+  color: var(--vs-fg-primary);
+}
+
+.button:active:not(:disabled) {
+  background-color: var(--vs-bg-active);
+}
+
+.button:focus-visible {
+  outline: 1px solid var(--vs-accent);
+  outline-offset: -1px;
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.active {
+  background-color: var(--vs-bg-active);
+  color: var(--vs-fg-primary);
+}
