@@ -1,15 +1,16 @@
 import type { ReactNode } from 'react';
 import { Maximize2, Minimize2, X } from 'lucide-react';
 import { ActionButton } from '../ActionButton';
-import { OverflowMenu, type OverflowMenuItem } from '../OverflowMenu';
+import type { MenuEntry } from '../Menu';
+import { OverflowMenu } from '../OverflowMenu';
 import styles from './PaneControls.module.css';
 
 /** Props for {@link PaneControls}. */
 export interface PaneControlsProps {
   /** Local action buttons rendered before the overflow menu (e.g. `+`, split view). */
   actions?: ReactNode;
-  /** Items for the optional `...` overflow menu trigger. */
-  menuItems?: OverflowMenuItem[];
+  /** Entries for the optional `...` overflow menu trigger. */
+  menuItems?: MenuEntry[];
   /** Accessible label for the `...` overflow menu. Defaults to `'More actions'`. */
   menuLabel?: string;
   /** Reflects maximized state when `onToggleMaximize` is provided. */

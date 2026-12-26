@@ -26,10 +26,19 @@
   --vs-bg-active: rgba(255, 255, 255, 0.14);
   --vs-bg-menu: #252526;
   --vs-border-menu: #454545;
+  --vs-border-separator: #333333;
   --vs-shadow-menu: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --vs-shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.5);
   --vs-accent: #0078d4;
   --vs-radius-sm: 4px;
   --vs-radius-md: 6px;
+
+  /* Semantic feedback tokens */
+  --vs-fg-danger: #f87171;
+  --vs-bg-danger-hover: #c93c37;
+  --vs-fg-success: #4ec9b0;
+  --vs-fg-warning: #e5c07b;
+  --vs-fg-info: #58a6ff;
 
   /* Typography */
   --vs-fg-primary: #cccccc;

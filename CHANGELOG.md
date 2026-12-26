@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to `@discoveraniket/workbench-ui` are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Semantic Dark Modern theme tokens (`--vs-fg-danger`, `--vs-bg-danger-hover`, `--vs-fg-success`, `--vs-fg-warning`, `--vs-fg-info`, `--vs-border-separator`, `--vs-shadow-popover`).
+- Pure viewport positioning helper (`computeFloatingPosition`, `FloatingPlacement`, `FloatingPoint`).
+- Unified portal-rendered `MenuPanel` and `MenuEntry` contract (`item`, `heading`, `separator`, shortcuts, badges, checkmarks, links, `tone: 'default' | 'danger'`, arrow-key navigation).
+- Cursor-anchored `ContextMenu` component.
+- Release and versioning guide (`docs/RELEASING.md`).
+- Public npm metadata for `@discoveraniket/workbench-ui`.
+
+### Changed
+
+- **Breaking:** `OverflowMenu` now renders via portal (`MenuPanel`) and uses `MenuEntry[]` directly (`OverflowMenuItem` alias and `separatorBefore` removed).
+
+## [0.1.0] - 2026-12-25
+
+### Added
+
+- Layer 1 layout primitives: `WorkbenchShell` (configurable visibility, drag-to-collapse on release, double-click sash reset, `maximizedPane`, `react-resizable-panels` v4), `PaneCard`, `ResizeHandle`.
+- Layer 2 chrome primitives: `ActionButton`, `ActivityBar` / `ActivityBarItem`, `CollapsibleSection`, `OverflowMenu`, `PaneControls`, `PaneHeader`, `StatusBar` / `StatusBarItem`, `TabBar` (concave active tabs, inactive dividers, `ResizeObserver` overflow), `TitleBarControls` (filled/outline panel toggle icons).
+- VS Code Dark Modern token stylesheet (`src/styles/theme.css`).

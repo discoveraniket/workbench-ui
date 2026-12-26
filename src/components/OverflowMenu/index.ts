@@ -1,2 +1,2 @@
 export { OverflowMenu } from './OverflowMenu';
-export type { OverflowMenuItem, OverflowMenuProps } from './OverflowMenu';
+export type { OverflowMenuProps } from './OverflowMenu';

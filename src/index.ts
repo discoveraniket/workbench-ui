@@ -13,11 +13,19 @@ export type {
 export { CollapsibleSection } from './components/CollapsibleSection';
 export type { CollapsibleSectionProps } from './components/CollapsibleSection';
 
-export { OverflowMenu } from './components/OverflowMenu';
+export { ContextMenu } from './components/ContextMenu';
+export type { ContextMenuProps } from './components/ContextMenu';
+
 export type {
-  OverflowMenuItem,
-  OverflowMenuProps,
-} from './components/OverflowMenu';
+  MenuActionItem,
+  MenuEntry,
+  MenuHeadingItem,
+  MenuItemTone,
+  MenuSeparatorItem,
+} from './components/Menu';
+
+export { OverflowMenu } from './components/OverflowMenu';
+export type { OverflowMenuProps } from './components/OverflowMenu';
 
 export { PaneCard } from './components/PaneCard';
 export type { PaneCardProps, PaneCardVariant } from './components/PaneCard';
@@ -57,3 +65,8 @@ export type {
   WorkbenchPaneSize,
   WorkbenchShellProps,
 } from './components/WorkbenchShell';
+
+export type {
+  FloatingPlacement,
+  FloatingPoint,
+} from './utils/floatingPosition';

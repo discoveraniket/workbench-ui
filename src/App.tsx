@@ -3,16 +3,25 @@ import { Columns2, LayoutGrid, Plus, Settings, UserCircle } from 'lucide-react';
 import { ActionButton } from './components/ActionButton';
 import { ActivityBar, ActivityBarItem } from './components/ActivityBar';
 import { CollapsibleSection } from './components/CollapsibleSection';
+import { ContextMenu } from './components/ContextMenu';
+import type { MenuEntry } from './components/Menu';
 import { PaneHeader } from './components/PaneHeader';
 import { StatusBar, StatusBarItem } from './components/StatusBar';
 import { TabBar } from './components/TabBar';
 import { TitleBarControls } from './components/TitleBarControls';
 import { WorkbenchShell } from './components/WorkbenchShell';
 
-const sampleMenuItems = [
-  { id: 'item-1', label: 'Option 1' },
-  { id: 'item-2', label: 'Option 2' },
-  { id: 'item-3', label: 'Option 3', separatorBefore: true, disabled: true },
+const sampleMenuItems: MenuEntry[] = [
+  { kind: 'heading', id: 'grp-1', label: 'Actions' },
+  { id: 'item-1', label: 'Option 1', shortcut: 'Ctrl+1' },
+  { id: 'item-2', label: 'Option 2', badge: 'NEW', checked: true },
+  { kind: 'separator', id: 'sep-1' },
+  {
+    id: 'item-3',
+    label: 'Delete',
+    tone: 'danger',
+    title: 'Remove item',
+  },
 ];
 
 const editorTabs = [
@@ -86,6 +95,10 @@ export function App() {
   const [activeEditorTab, setActiveEditorTab] = useState('ed-1');
   const [activeBottomTab, setActiveBottomTab] = useState('bm-1');
   const [activeRightTab, setActiveRightTab] = useState('rt-1');
+  const [contextPoint, setContextPoint] = useState<{
+    x: number;
+    y: number;
+  } | null>(null);
 
   const activeView =
     activityViews.find((view) => view.id === activeRail) ?? activityViews[0];
@@ -205,7 +218,13 @@ export function App() {
         </div>
       }
       editorArea={
-        <div style={panelColumnStyle}>
+        <div
+          style={panelColumnStyle}
+          onContextMenu={(event) => {
+            event.preventDefault();
+            setContextPoint({ x: event.clientX, y: event.clientY });
+          }}
+        >
           <TabBar
             variant="editor"
             ariaLabel="Editor tabs"
@@ -222,6 +241,12 @@ export function App() {
             menuItems={sampleMenuItems}
           />
           <PanelLabel text="Editor Area" />
+          <ContextMenu
+            isOpen={contextPoint !== null}
+            anchorPoint={contextPoint}
+            items={sampleMenuItems}
+            onClose={() => setContextPoint(null)}
+          />
         </div>
       }
       bottomPanel={

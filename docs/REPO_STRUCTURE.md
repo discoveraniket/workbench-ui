@@ -7,6 +7,7 @@ This document defines how `VS_UI` is organized and how to keep the repository ro
 Only standard project entry, configuration, and top-level documentation files belong in the repository root:
 
 - `AGENTS.md` — concise rules, commands, and critical library/API notes for AI agents
+- `CHANGELOG.md` — SemVer release notes (Keep a Changelog format)
 - `README.md` — project overview, quick start, scripts, and links to docs
 - `index.html` — Vite playground entry HTML
 - `package.json` / `package-lock.json` — dependencies, library `exports`, and scripts
@@ -16,7 +17,7 @@ Only standard project entry, configuration, and top-level documentation files be
 - `.prettierrc` / `.prettierignore` — Prettier formatting config
 - `.editorconfig` — cross-editor indentation and line-ending rules
 - `.gitignore` — ignored paths (`node_modules/`, `dist/`, logs, env/editor files)
-- `docs/` — detailed reference documentation (`PROJECT_BRIEF.md`, `REPO_STRUCTURE.md`)
+- `docs/` — detailed reference documentation (`PROJECT_BRIEF.md`, `REPO_STRUCTURE.md`, `RELEASING.md`)
 - `src/` — all source code, styles, and colocated tests
 - Generated (ignored): `node_modules/`, `dist/`
 
@@ -33,6 +34,7 @@ Only standard project entry, configuration, and top-level documentation files be
 - `src/main.tsx` / `src/App.tsx` — minimal Vite dev playground preview.
 - `src/styles/theme.css` — **single source of truth** for CSS custom properties (design tokens).
 - `src/styles/global.css` — minimal box-sizing/reset and viewport base styles.
+- `src/utils/` — pure, DOM-free helper utilities with colocated unit tests.
 - `src/test/setup.ts` — Vitest DOM setup and browser API stubs.
 - `src/components/<PascalCase>/` — one directory per reusable component:
   - `<Name>.tsx` — component implementation with JSDoc on exported types/props

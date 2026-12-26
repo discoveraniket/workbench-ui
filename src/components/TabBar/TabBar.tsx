@@ -8,7 +8,8 @@ import {
   type ReactNode,
 } from 'react';
 import { X } from 'lucide-react';
-import { OverflowMenu, type OverflowMenuItem } from '../OverflowMenu';
+import type { MenuEntry } from '../Menu';
+import { OverflowMenu } from '../OverflowMenu';
 import { PaneControls, type PaneControlsProps } from '../PaneControls';
 import styles from './TabBar.module.css';
 
@@ -132,7 +133,7 @@ export function TabBar({
   const visibleItems = items.slice(0, visibleCount);
   const overflowItems = items.slice(visibleCount);
 
-  const overflowMenuItems = useMemo<OverflowMenuItem[]>(
+  const overflowMenuItems = useMemo<MenuEntry[]>(
     () =>
       overflowItems.map((item) => ({
         id: item.id,
