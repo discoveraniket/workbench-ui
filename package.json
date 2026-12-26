@@ -5,7 +5,7 @@
   "description": "Reusable, generic VS Code-inspired workbench shell built with React, TypeScript, CSS Modules, and CSS custom properties.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/discoveraniket/workbench-ui.git"
+    "url": "git+https://github.com/discoveraniket/workbench-ui.git"
   },
   "homepage": "https://github.com/discoveraniket/workbench-ui#readme",
   "bugs": {
