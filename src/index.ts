@@ -16,6 +16,12 @@ export type { CollapsibleSectionProps } from './components/CollapsibleSection';
 export { ContextMenu } from './components/ContextMenu';
 export type { ContextMenuProps } from './components/ContextMenu';
 
+export { EditorWatermark } from './components/EditorWatermark';
+export type {
+  EditorWatermarkItem,
+  EditorWatermarkProps,
+} from './components/EditorWatermark';
+
 export type {
   MenuActionItem,
   MenuEntry,
@@ -57,6 +63,14 @@ export type {
 
 export { TitleBarControls } from './components/TitleBarControls';
 export type { TitleBarControlsProps } from './components/TitleBarControls';
+
+export { WelcomePage } from './components/WelcomePage';
+export type {
+  WelcomeActionItem,
+  WelcomeCardItem,
+  WelcomePageProps,
+  WelcomeRecentItem,
+} from './components/WelcomePage';
 
 export { WorkbenchShell } from './components/WorkbenchShell';
 export type {

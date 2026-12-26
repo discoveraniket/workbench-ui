@@ -1,14 +1,27 @@
 import { useState, type CSSProperties } from 'react';
-import { Columns2, LayoutGrid, Plus, Settings, UserCircle } from 'lucide-react';
+import {
+  Columns2,
+  FilePlus,
+  FolderOpen,
+  LayoutGrid,
+  MessageSquare,
+  Plus,
+  Settings,
+  Sparkles,
+  Terminal,
+  UserCircle,
+} from 'lucide-react';
 import { ActionButton } from './components/ActionButton';
 import { ActivityBar, ActivityBarItem } from './components/ActivityBar';
 import { CollapsibleSection } from './components/CollapsibleSection';
 import { ContextMenu } from './components/ContextMenu';
+import { EditorWatermark } from './components/EditorWatermark';
 import type { MenuEntry } from './components/Menu';
 import { PaneHeader } from './components/PaneHeader';
 import { StatusBar, StatusBarItem } from './components/StatusBar';
-import { TabBar } from './components/TabBar';
+import { TabBar, type TabBarItem } from './components/TabBar';
 import { TitleBarControls } from './components/TitleBarControls';
+import { WelcomePage } from './components/WelcomePage';
 import { WorkbenchShell } from './components/WorkbenchShell';
 
 const sampleMenuItems: MenuEntry[] = [
@@ -24,13 +37,13 @@ const sampleMenuItems: MenuEntry[] = [
   },
 ];
 
-const editorTabs = [
+const initialEditorTabs: TabBarItem[] = [
+  { id: 'welcome', label: 'Welcome', closable: true },
   { id: 'ed-1', label: 'Tab 1', closable: true },
   { id: 'ed-2', label: 'Tab 2', closable: true, dirty: true },
-  { id: 'ed-3', label: 'Tab 3', closable: true },
 ];
 
-const bottomTabs = [
+const bottomTabs: TabBarItem[] = [
   { id: 'bm-1', label: 'Tab 1' },
   { id: 'bm-2', label: 'Tab 2' },
   { id: 'bm-3', label: 'Tab 3' },
@@ -38,10 +51,24 @@ const bottomTabs = [
   { id: 'bm-5', label: 'Tab 5' },
 ];
 
-const rightTabs = [
+const rightTabs: TabBarItem[] = [
   { id: 'rt-1', label: 'Tab 1' },
   { id: 'rt-2', label: 'Tab 2' },
   { id: 'rt-3', label: 'Tab 3' },
+];
+
+interface ActivityViewConfig {
+  id: string;
+  label: string;
+  badge?: number;
+  withSections?: boolean;
+}
+
+const activityViews: ActivityViewConfig[] = [
+  { id: 'ico1', label: 'ico1', withSections: true },
+  { id: 'ico2', label: 'ico2' },
+  { id: 'ico3', label: 'ico3', badge: 3 },
+  { id: 'ico4', label: 'ico4' },
 ];
 
 const panelColumnStyle: CSSProperties = {
@@ -73,28 +100,16 @@ function PanelLabel({ text }: { text: string }) {
   return <div style={placeholderLabelStyle}>{`<-${text}->`}</div>;
 }
 
-interface ActivityViewConfig {
-  id: string;
-  label: string;
-  badge?: number;
-  withSections?: boolean;
-}
-
-const activityViews: ActivityViewConfig[] = [
-  { id: 'ico1', label: 'ico1', withSections: true },
-  { id: 'ico2', label: 'ico2' },
-  { id: 'ico3', label: 'ico3', badge: 3 },
-  { id: 'ico4', label: 'ico4' },
-];
-
 export function App() {
   const [showPrimarySideBar, setShowPrimarySideBar] = useState(true);
   const [showBottomPanel, setShowBottomPanel] = useState(true);
   const [showSecondarySideBar, setShowSecondarySideBar] = useState(true);
   const [activeRail, setActiveRail] = useState(activityViews[0].id);
-  const [activeEditorTab, setActiveEditorTab] = useState('ed-1');
+  const [editorTabs, setEditorTabs] = useState<TabBarItem[]>(initialEditorTabs);
+  const [activeEditorTab, setActiveEditorTab] = useState('welcome');
   const [activeBottomTab, setActiveBottomTab] = useState('bm-1');
   const [activeRightTab, setActiveRightTab] = useState('rt-1');
+  const [showOnStartup, setShowOnStartup] = useState(true);
   const [contextPoint, setContextPoint] = useState<{
     x: number;
     y: number;
@@ -102,6 +117,27 @@ export function App() {
 
   const activeView =
     activityViews.find((view) => view.id === activeRail) ?? activityViews[0];
+
+  const handleCloseEditorTab = (tabId: string) => {
+    setEditorTabs((prev) => {
+      const idx = prev.findIndex((t) => t.id === tabId);
+      const next = prev.filter((t) => t.id !== tabId);
+      if (tabId === activeEditorTab) {
+        const fallback = next[Math.min(idx, next.length - 1)];
+        setActiveEditorTab(fallback?.id ?? '');
+      }
+      return next;
+    });
+  };
+
+  const handleOpenWelcome = () => {
+    setEditorTabs((prev) =>
+      prev.some((t) => t.id === 'welcome')
+        ? prev
+        : [{ id: 'welcome', label: 'Welcome', closable: true }, ...prev]
+    );
+    setActiveEditorTab('welcome');
+  };
 
   return (
     <WorkbenchShell
@@ -225,22 +261,86 @@ export function App() {
             setContextPoint({ x: event.clientX, y: event.clientY });
           }}
         >
-          <TabBar
-            variant="editor"
-            ariaLabel="Editor tabs"
-            items={editorTabs}
-            activeId={activeEditorTab}
-            onSelect={setActiveEditorTab}
-            onCloseTab={() => {}}
-            actions={
-              <ActionButton
-                label="Split editor"
-                icon={<Columns2 size={14} />}
-              />
-            }
-            menuItems={sampleMenuItems}
-          />
-          <PanelLabel text="Editor Area" />
+          {editorTabs.length > 0 && (
+            <TabBar
+              variant="editor"
+              ariaLabel="Editor tabs"
+              items={editorTabs}
+              activeId={activeEditorTab}
+              onSelect={setActiveEditorTab}
+              onCloseTab={handleCloseEditorTab}
+              actions={
+                <ActionButton
+                  label="Split editor"
+                  icon={<Columns2 size={14} />}
+                />
+              }
+              menuItems={sampleMenuItems}
+            />
+          )}
+
+          {editorTabs.length === 0 ? (
+            <EditorWatermark
+              items={[
+                {
+                  id: 'welcome',
+                  label: 'Open Welcome',
+                  icon: <Sparkles size={15} />,
+                  shortcut: ['Ctrl', 'Alt', 'I'],
+                  onClick: handleOpenWelcome,
+                },
+                {
+                  id: 'commands',
+                  label: 'Show All Commands',
+                  icon: <Terminal size={15} />,
+                  shortcut: ['Ctrl', 'Shift', 'P'],
+                },
+                {
+                  id: 'settings',
+                  label: 'Open Settings',
+                  icon: <Settings size={15} />,
+                  shortcut: ['Ctrl', ','],
+                },
+              ]}
+            />
+          ) : activeEditorTab === 'welcome' ? (
+            <WelcomePage
+              title="Workbench UI"
+              subtitle="Generic reusable shell template"
+              startItems={[
+                {
+                  id: 'new',
+                  label: 'New Item...',
+                  icon: <FilePlus size={15} />,
+                },
+                {
+                  id: 'open',
+                  label: 'Open Workspace...',
+                  icon: <FolderOpen size={15} />,
+                },
+              ]}
+              recentEmptyText="No recent items yet."
+              cards={[
+                {
+                  id: 'card-1',
+                  title: 'Getting Started',
+                  description: 'Explore reusable shell primitives and tokens.',
+                  icon: <Sparkles size={16} />,
+                },
+                {
+                  id: 'card-2',
+                  title: 'Layout & Panes',
+                  description: 'Resize, collapse, and configure any region.',
+                  icon: <MessageSquare size={16} />,
+                },
+              ]}
+              showOnStartup={showOnStartup}
+              onShowOnStartupChange={setShowOnStartup}
+            />
+          ) : (
+            <PanelLabel text="Editor Area" />
+          )}
+
           <ContextMenu
             isOpen={contextPoint !== null}
             anchorPoint={contextPoint}

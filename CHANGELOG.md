@@ -5,6 +5,13 @@ All notable changes to `@discoveraniket/workbench-ui` are documented in this fil
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Generic `EditorWatermark` component (centered dimmed quick actions with bordered `<kbd>` keycap chips).
+- Generic `WelcomePage` component (responsive 2-column Start/Recent/Cards layout with optional `showOnStartup` checkbox).
+
 ## [0.2.0] - 2026-12-26
 
 ### Added

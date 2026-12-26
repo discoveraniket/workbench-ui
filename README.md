@@ -40,6 +40,8 @@ Import components and types from `@discoveraniket/workbench-ui` (`src/index.ts`)
 - **`ActivityBar` / `ActivityBarItem`** — Vertical icon rail split into top/bottom groups with rounded active highlight and badge support.
 - **`CollapsibleSection`** — Uncontrolled or controlled accordion section for sidebars.
 - **`StatusBar` / `StatusBarItem`** — Compact full-width status bar split into `left`, optional `center`, and `right` item groups.
+- **`EditorWatermark`** — Centered empty-editor watermark with dimmed action rows and bordered `<kbd>` shortcut chips.
+- **`WelcomePage`** — Responsive two-column welcome page canvas (header, Start actions, Recent items, optional Cards, and `showOnStartup` checkbox).
 - **Positioning types** — `FloatingPlacement`, `FloatingPoint`.
 
 Design tokens (including semantic feedback tokens `--vs-fg-danger`, `--vs-bg-danger-hover`, `--vs-fg-success`, `--vs-fg-warning`, `--vs-fg-info`, `--vs-border-separator`, `--vs-shadow-popover`) live in `src/styles/theme.css` (`dist/theme.css` when consumed as a package).
