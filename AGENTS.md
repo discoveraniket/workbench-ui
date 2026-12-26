@@ -33,9 +33,11 @@ Foundational guidelines for AI coding agents working in this repository. These r
 
 ## 6. Project Context
 
-- **Docs:** Read [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md) for product scope and UI constraints, and [docs/REPO_STRUCTURE.md](docs/REPO_STRUCTURE.md) for directory conventions and root hygiene rules.
-- **Stack:** React 18 + TypeScript + Vite (library & dev playground), CSS Modules + CSS custom properties (`src/styles/theme.css`), `react-resizable-panels` v4, Vitest + React Testing Library, ESLint 9, Prettier.
-- **Critical library note (`react-resizable-panels` v4):** Use `Group`, `Panel`, `Separator`, and the `orientation` prop — **not** v2's `PanelGroup`, `PanelResizeHandle`, or `direction`.
+- **Docs:** Read [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md) for product scope and UI constraints, [docs/REPO_STRUCTURE.md](docs/REPO_STRUCTURE.md) for directory conventions and root hygiene rules, [docs/AGENT_USAGE.md](docs/AGENT_USAGE.md) for consumer integration, and [docs/RELEASING.md](docs/RELEASING.md) for SemVer releases.
+- **Package:** `@discoveraniket/workbench-ui` (`react-resizable-panels` v4, `lucide-react` peer dep, CSS Modules + `src/styles/theme.css`).
+- **Critical library notes:**
+  - `react-resizable-panels` v4 uses `Group`, `Panel`, `Separator`, and `orientation` — **not** v2's `PanelGroup`, `PanelResizeHandle`, or `direction`.
+  - Menus (`OverflowMenu`, `ContextMenu`) use `MenuEntry[]` directly (`heading`, `separator`, `item`, `tone: 'default' | 'danger'`). No legacy `OverflowMenuItem` or `separatorBefore`.
 - **Component convention:** `src/components/<Name>/` with `<Name>.tsx`, `<Name>.module.css`, `<Name>.test.tsx`, and `index.ts`, re-exported from `src/index.ts`.
 - **Design tokens:** All theme colors, borders, spacing, chrome heights, and typography live in `src/styles/theme.css`.
 - **Commands:**

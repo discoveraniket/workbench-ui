@@ -17,7 +17,7 @@ Only standard project entry, configuration, and top-level documentation files be
 - `.prettierrc` / `.prettierignore` — Prettier formatting config
 - `.editorconfig` — cross-editor indentation and line-ending rules
 - `.gitignore` — ignored paths (`node_modules/`, `dist/`, logs, env/editor files)
-- `docs/` — detailed reference documentation (`PROJECT_BRIEF.md`, `REPO_STRUCTURE.md`, `RELEASING.md`)
+- `docs/` — detailed reference documentation (`PROJECT_BRIEF.md`, `REPO_STRUCTURE.md`, `RELEASING.md`, `AGENT_USAGE.md`)
 - `src/` — all source code, styles, and colocated tests
 - Generated (ignored): `node_modules/`, `dist/`
 

@@ -1,0 +1,87 @@
+# Agent Usage Guide (`@discoveraniket/workbench-ui`)
+
+Reference guide for AI coding agents integrating **`@discoveraniket/workbench-ui`** into a consuming React 18/19 project.
+
+## 1. Install
+
+```bash
+npm install @discoveraniket/workbench-ui lucide-react
+```
+
+_(Peer dependencies: `react` `^18 || ^19`, `react-dom` `^18 || ^19`, `lucide-react` `>=0.400.0 || ^1.0.0`.)_
+
+## 2. Import Styles Once (App Entry)
+
+```tsx
+import '@discoveraniket/workbench-ui/theme.css'; // VS Code Dark Modern --vs-* tokens
+import '@discoveraniket/workbench-ui/style.css'; // Component styles
+```
+
+Override any `--vs-*` custom property in your own CSS **after** importing `theme.css`. Do **not** hardcode hex colors on shell chrome when a `--vs-*` token already exists.
+
+## 3. Core Components
+
+Import everything from `@discoveraniket/workbench-ui`:
+
+| Component                         | Purpose                                                                                                                                                                                                                                                                                                                                                           |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WorkbenchShell`                  | Full-viewport shell with optional slots (`titleBar`, `activityBar`, `primarySideBar`, `editorArea`, `bottomPanel`, `secondarySideBar`, `statusBar`), `show*` flags, `bottomPanelPosition` (`'center' \| 'full'`), `maximizedPane` (`'bottomPanel' \| 'secondarySideBar' \| null`), `collapsible` (default `true`), `on*CollapseChange`, and `layout` size config. |
+| `PaneCard`                        | Rounded, bordered container (`variant="surface" \| "editor"`).                                                                                                                                                                                                                                                                                                    |
+| `ResizeHandle`                    | Gutter handle wrapping `react-resizable-panels` v4 `Separator` (`orientation`, `hideGrip`, `onDoubleClick`).                                                                                                                                                                                                                                                      |
+| `ActionButton`                    | Compact square icon button (`size="sm" \| "md"`, `label`, `icon`, `active`).                                                                                                                                                                                                                                                                                      |
+| `OverflowMenu`                    | Portal-rendered trigger menu (`items: MenuEntry[]`, `placement`, `align`, `triggerIcon`, `menuClassName`).                                                                                                                                                                                                                                                        |
+| `ContextMenu`                     | Cursor-anchored portal context menu (`isOpen`, `anchorPoint`, `items: MenuEntry[]`, `onClose`).                                                                                                                                                                                                                                                                   |
+| `PaneControls`                    | Shared right-side header controls (`actions`, `menuItems`, `isMaximized`, `onToggleMaximize`, `onClose`).                                                                                                                                                                                                                                                         |
+| `PaneHeader`                      | Un-tabbed pane header (`title`, `bordered`, plus `PaneControls` props).                                                                                                                                                                                                                                                                                           |
+| `TitleBarControls`                | Right-aligned panel toggles with filled/outline state icons and custom labels (`primaryToggleLabel`, `bottomToggleLabel`, `secondaryToggleLabel`).                                                                                                                                                                                                                |
+| `TabBar`                          | Shared horizontal tab strip (`items`, `activeId`, `onSelect`, `onCloseTab`, `variant="editor" \| "panel"`, `ResizeObserver` inline overflow menu, plus `PaneControls` props). Each `TabBarItem` supports optional `title`, `suffix`, `className`, `closable`, `dirty`, `disabled`, `icon`.                                                                        |
+| `ActivityBar` / `ActivityBarItem` | Vertical icon rail split into `top` / `bottom` groups with rounded active highlight and optional `badge`.                                                                                                                                                                                                                                                         |
+| `CollapsibleSection`              | Uncontrolled or controlled accordion section (`title`, `badge`, `actions`, `defaultOpen`, `open`, `onToggle`, `bordered`).                                                                                                                                                                                                                                        |
+| `StatusBar` / `StatusBarItem`     | Compact `22px` status bar with `left`, optional `center`, and `right` slots.                                                                                                                                                                                                                                                                                      |
+
+## 4. Menu Contract (`MenuEntry[]`)
+
+Both `OverflowMenu` and `ContextMenu` use a single discriminated union:
+
+```ts
+import type { MenuEntry } from '@discoveraniket/workbench-ui';
+
+const items: MenuEntry[] = [
+  { kind: 'heading', id: 'h1', label: 'Actions' },
+  { id: 'copy', label: 'Copy', shortcut: 'Ctrl+C', onSelect: handleCopy },
+  {
+    id: 'pin',
+    label: 'Pinned',
+    checked: true,
+    keepOpenOnSelect: true,
+    onSelect: togglePin,
+  },
+  {
+    id: 'docs',
+    label: 'Docs',
+    href: 'https://example.com',
+    external: true,
+    badge: 'EXT',
+  },
+  { kind: 'separator', id: 'sep-1' },
+  { id: 'delete', label: 'Delete', tone: 'danger', onSelect: handleDelete },
+];
+```
+
+- **Do not** use legacy `OverflowMenuItem` or `separatorBefore` — they do not exist.
+- `tone` supports `'default' | 'danger'`. Use `className` for rare custom emphasis.
+
+## 5. Theme Tokens (`theme.css`)
+
+- Surfaces: `--vs-bg-workbench`, `--vs-bg-surface`, `--vs-bg-editor`, `--vs-bg-tabbar`, `--vs-bg-menu`, `--vs-bg-hover`, `--vs-bg-active`
+- Borders & framing: `--vs-border-subtle`, `--vs-border-menu`, `--vs-border-separator`, `--vs-shell-padding`, `--vs-shell-gap`, `--vs-panel-radius`, `--vs-radius-sm`, `--vs-radius-md`
+- Shadows: `--vs-shadow-menu`, `--vs-shadow-popover`
+- Semantic: `--vs-accent`, `--vs-fg-danger`, `--vs-bg-danger-hover`, `--vs-fg-success`, `--vs-fg-warning`, `--vs-fg-info`
+- Dimensions: `--vs-titlebar-height`, `--vs-pane-header-height`, `--vs-tabbar-height`, `--vs-statusbar-height`, `--vs-activitybar-width`
+- Typography: `--vs-fg-primary`, `--vs-fg-active`, `--vs-fg-muted`, `--vs-font-ui`, `--vs-font-size-ui`
+
+## 6. Critical Gotchas
+
+- **Drag-to-collapse sync:** Wire `onPrimarySideBarCollapseChange`, `onBottomPanelCollapseChange`, and `onSecondarySideBarCollapseChange` to set your matching `show*` state to `false` when `collapsed` is `true` so collapsed panes unmount cleanly with no leftover drag handle and top-right toggles restore them.
+- **`react-resizable-panels` v4:** If composing custom layouts with `ResizeHandle`, use `Group`, `Panel`, `Separator`, and `orientation` (not v2's `PanelGroup` / `PanelResizeHandle` / `direction`).
+- **Keep domain logic outside the shell:** Product-specific modals, menus, shortcuts, icons, and labels belong in the consuming app—not in `@discoveraniket/workbench-ui`.
