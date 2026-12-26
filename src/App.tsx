@@ -295,6 +295,7 @@ export function App() {
               <StatusBarItem>0 / 0</StatusBarItem>
             </>
           }
+          center={<StatusBarItem>Center Slot</StatusBarItem>}
           right={
             <>
               <StatusBarItem label="Status 2" onClick={() => {}}>

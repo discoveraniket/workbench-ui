@@ -46,4 +46,27 @@ describe('TitleBarControls', () => {
     expect(screen.getByText('Lead')).toBeInTheDocument();
     expect(screen.getByText('Trail')).toBeInTheDocument();
   });
+
+  it('supports custom toggle labels', () => {
+    render(
+      <TitleBarControls
+        primaryToggleLabel="Left panel (Ctrl+B)"
+        onTogglePrimarySideBar={vi.fn()}
+        bottomToggleLabel="Bottom panel (Ctrl+J)"
+        onToggleBottomPanel={vi.fn()}
+        secondaryToggleLabel="Right panel (Ctrl+Alt+B)"
+        onToggleSecondarySideBar={vi.fn()}
+      />
+    );
+
+    expect(
+      screen.getByRole('button', { name: 'Left panel (Ctrl+B)' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Bottom panel (Ctrl+J)' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Right panel (Ctrl+Alt+B)' })
+    ).toBeInTheDocument();
+  });
 });

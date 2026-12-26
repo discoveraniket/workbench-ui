@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Pure viewport positioning helper (`computeFloatingPosition`, `FloatingPlacement`, `FloatingPoint`).
 - Unified portal-rendered `MenuPanel` and `MenuEntry` contract (`item`, `heading`, `separator`, shortcuts, badges, checkmarks, links, `tone: 'default' | 'danger'`, arrow-key navigation).
 - Cursor-anchored `ContextMenu` component.
+- `WorkbenchShell` `bottomPanelPosition?: 'center' | 'full'` layout mode.
+- `TabBarItem` optional metadata hooks (`title`, `suffix`, `className`).
+- `StatusBar` optional `center` slot.
+- `TitleBarControls` customizable toggle labels (`primaryToggleLabel`, `bottomToggleLabel`, `secondaryToggleLabel`).
 - Release and versioning guide (`docs/RELEASING.md`).
 - Public npm metadata for `@discoveraniket/workbench-ui`.
 

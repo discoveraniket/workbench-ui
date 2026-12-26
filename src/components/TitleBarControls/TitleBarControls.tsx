@@ -82,14 +82,20 @@ function PaneToggleIcon({
 export interface TitleBarControlsProps {
   /** Reflects visibility of the primary (left) side bar. */
   showPrimarySideBar?: boolean;
+  /** Accessible label and tooltip for the primary side bar toggle. Defaults to `'Toggle primary side bar'`. */
+  primaryToggleLabel?: string;
   /** Shows the primary side bar toggle button when provided. */
   onTogglePrimarySideBar?: () => void;
   /** Reflects visibility of the bottom panel. */
   showBottomPanel?: boolean;
+  /** Accessible label and tooltip for the bottom panel toggle. Defaults to `'Toggle bottom panel'`. */
+  bottomToggleLabel?: string;
   /** Shows the bottom panel toggle button when provided. */
   onToggleBottomPanel?: () => void;
   /** Reflects visibility of the secondary (right) side bar. */
   showSecondarySideBar?: boolean;
+  /** Accessible label and tooltip for the secondary side bar toggle. Defaults to `'Toggle secondary side bar'`. */
+  secondaryToggleLabel?: string;
   /** Shows the secondary side bar toggle button when provided. */
   onToggleSecondarySideBar?: () => void;
   /** Optional buttons rendered before the panel toggles (e.g. customize layout). */
@@ -106,10 +112,13 @@ export interface TitleBarControlsProps {
  */
 export function TitleBarControls({
   showPrimarySideBar = false,
+  primaryToggleLabel = 'Toggle primary side bar',
   onTogglePrimarySideBar,
   showBottomPanel = false,
+  bottomToggleLabel = 'Toggle bottom panel',
   onToggleBottomPanel,
   showSecondarySideBar = false,
+  secondaryToggleLabel = 'Toggle secondary side bar',
   onToggleSecondarySideBar,
   leadingActions,
   trailingActions,
@@ -123,7 +132,7 @@ export function TitleBarControls({
 
       {onTogglePrimarySideBar && (
         <ActionButton
-          label="Toggle primary side bar"
+          label={primaryToggleLabel}
           aria-pressed={showPrimarySideBar}
           className={styles.toggleButton}
           icon={<PaneToggleIcon side="left" filled={showPrimarySideBar} />}
@@ -133,7 +142,7 @@ export function TitleBarControls({
 
       {onToggleBottomPanel && (
         <ActionButton
-          label="Toggle bottom panel"
+          label={bottomToggleLabel}
           aria-pressed={showBottomPanel}
           className={styles.toggleButton}
           icon={<PaneToggleIcon side="bottom" filled={showBottomPanel} />}
@@ -143,7 +152,7 @@ export function TitleBarControls({
 
       {onToggleSecondarySideBar && (
         <ActionButton
-          label="Toggle secondary side bar"
+          label={secondaryToggleLabel}
           aria-pressed={showSecondarySideBar}
           className={styles.toggleButton}
           icon={<PaneToggleIcon side="right" filled={showSecondarySideBar} />}

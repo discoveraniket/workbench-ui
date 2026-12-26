@@ -5,6 +5,8 @@ import styles from './StatusBar.module.css';
 export interface StatusBarProps {
   /** Left-aligned status bar items. */
   left?: ReactNode;
+  /** Optional center-aligned slot rendered between left and right groups. */
+  center?: ReactNode;
   /** Right-aligned status bar items. */
   right?: ReactNode;
   /** Optional additional CSS class name merged onto the root element. */
@@ -12,14 +14,15 @@ export interface StatusBarProps {
 }
 
 /**
- * Compact full-width workbench status bar split into left and right item groups.
+ * Compact full-width workbench status bar split into left, optional center, and right item groups.
  */
-export function StatusBar({ left, right, className }: StatusBarProps) {
+export function StatusBar({ left, center, right, className }: StatusBarProps) {
   const classes = [styles.bar, className].filter(Boolean).join(' ');
 
   return (
     <div className={classes}>
       <div className={styles.group}>{left}</div>
+      {center && <div className={styles.center}>{center}</div>}
       <div className={styles.group}>{right}</div>
     </div>
   );

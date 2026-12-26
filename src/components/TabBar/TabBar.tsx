@@ -29,6 +29,12 @@ export interface TabBarItem {
   dirty?: boolean;
   /** Disables selection for this tab. */
   disabled?: boolean;
+  /** Optional native tooltip (`title`) applied to the tab button. */
+  title?: string;
+  /** Optional compact node rendered after the label (e.g. status marker or tag). */
+  suffix?: ReactNode;
+  /** Optional CSS class name merged onto the tab wrapper element. */
+  className?: string;
 }
 
 /** Visual body match for the active tab (`editor` = `--vs-bg-editor`, `panel` = `--vs-bg-surface`). */
@@ -139,6 +145,8 @@ export function TabBar({
         id: item.id,
         label: item.label,
         icon: item.icon,
+        title: item.title,
+        className: item.className,
         disabled: item.disabled,
         onSelect: () => onSelect(item.id),
       })),
@@ -155,7 +163,11 @@ export function TabBar({
         <div role="tablist" aria-label={ariaLabel} className={styles.tabList}>
           {visibleItems.map((item) => {
             const isActive = item.id === activeId;
-            const tabClasses = [styles.tab, isActive ? styles.active : '']
+            const tabClasses = [
+              styles.tab,
+              isActive ? styles.active : '',
+              item.className,
+            ]
               .filter(Boolean)
               .join(' ');
 
@@ -166,6 +178,7 @@ export function TabBar({
                   role="tab"
                   aria-selected={isActive}
                   disabled={item.disabled}
+                  title={item.title}
                   className={styles.tabButton}
                   onClick={() => onSelect(item.id)}
                 >
@@ -175,6 +188,7 @@ export function TabBar({
                     </span>
                   )}
                   <span className={styles.tabLabel}>{item.label}</span>
+                  {item.suffix}
                   {item.dirty && (
                     <span
                       className={styles.dirtyDot}
@@ -220,6 +234,7 @@ export function TabBar({
                   <span className={styles.tabIcon}>{item.icon}</span>
                 )}
                 <span className={styles.tabLabel}>{item.label}</span>
+                {item.suffix}
                 {item.dirty && <span className={styles.dirtyDot} />}
               </span>
               {item.closable && onCloseTab && (

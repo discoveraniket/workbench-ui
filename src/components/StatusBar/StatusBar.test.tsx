@@ -15,6 +15,18 @@ describe('StatusBar', () => {
     expect(screen.getByText('Right status')).toBeInTheDocument();
   });
 
+  it('renders optional center slot when provided', () => {
+    render(
+      <StatusBar
+        left={<StatusBarItem>Left</StatusBarItem>}
+        center={<StatusBarItem>Center status</StatusBarItem>}
+        right={<StatusBarItem>Right</StatusBarItem>}
+      />
+    );
+
+    expect(screen.getByText('Center status')).toBeInTheDocument();
+  });
+
   it('renders interactive StatusBarItem as a button when onClick is provided', () => {
     const onClick = vi.fn();
     render(

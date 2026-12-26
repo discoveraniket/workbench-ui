@@ -148,4 +148,38 @@ describe('WorkbenchShell', () => {
     expect(screen.getByText('Max right')).toBeInTheDocument();
     expect(screen.queryAllByRole('separator')).toHaveLength(0);
   });
+
+  it('supports bottomPanelPosition="full" with bottom panel spanning below upper regions', () => {
+    render(
+      <WorkbenchShell
+        bottomPanelPosition="full"
+        bottomPanel={<span>Full bottom</span>}
+      />
+    );
+
+    expect(screen.getByLabelText('Bottom panel')).toBeInTheDocument();
+    expect(screen.getByText('Full bottom')).toBeInTheDocument();
+    expect(screen.getAllByRole('separator')).toHaveLength(3);
+  });
+
+  it('maximizes the bottom panel in full mode by hiding upper row and separators', () => {
+    render(
+      <WorkbenchShell
+        bottomPanelPosition="full"
+        maximizedPane="bottomPanel"
+        primarySideBar={<span>Hidden left</span>}
+        editorArea={<span>Hidden editor</span>}
+        secondarySideBar={<span>Hidden right</span>}
+        bottomPanel={<span>Max full bottom</span>}
+      />
+    );
+
+    expect(screen.queryByLabelText('Primary side bar')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Editor area')).not.toBeInTheDocument();
+    expect(
+      screen.queryByLabelText('Secondary side bar')
+    ).not.toBeInTheDocument();
+    expect(screen.getByText('Max full bottom')).toBeInTheDocument();
+    expect(screen.queryAllByRole('separator')).toHaveLength(0);
+  });
 });

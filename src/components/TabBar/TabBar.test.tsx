@@ -70,4 +70,27 @@ describe('TabBar', () => {
 
     expect((container.firstChild as HTMLElement).className).toMatch(/editor/);
   });
+
+  it('forwards optional title, suffix, and className on TabBarItem', () => {
+    render(
+      <TabBar
+        items={[
+          {
+            id: 't1',
+            label: 'Tab 1',
+            title: 'Full tab title',
+            suffix: <span>(suffix)</span>,
+            className: 'custom-tab',
+          },
+        ]}
+        activeId="t1"
+        onSelect={vi.fn()}
+      />
+    );
+
+    const tab = screen.getByRole('tab', { name: /Tab 1/ });
+    expect(tab).toHaveAttribute('title', 'Full tab title');
+    expect(tab.parentElement).toHaveClass('custom-tab');
+    expect(screen.getAllByText('(suffix)').length).toBeGreaterThanOrEqual(1);
+  });
 });
