@@ -71,6 +71,36 @@ describe('TabBar', () => {
     expect((container.firstChild as HTMLElement).className).toMatch(/editor/);
   });
 
+  it('does not loop when re-rendered with new items array references of the same tabs', () => {
+    const onSelect = vi.fn();
+
+    const baseItems = [
+      { id: 't1', label: 'Tab 1' },
+      { id: 't2', label: 'Tab 2', closable: true },
+      { id: 't3', label: 'Tab 3', dirty: true },
+    ];
+
+    const { rerender: rerenderTabBar } = render(
+      <TabBar items={baseItems} activeId="t1" onSelect={onSelect} />
+    );
+
+    // Re-render repeatedly with brand-new array/object references holding
+    // the same tabs. This must not exceed React's maximum update depth.
+    for (let i = 0; i < 10; i += 1) {
+      rerenderTabBar(
+        <TabBar
+          items={baseItems.map((item) => ({ ...item }))}
+          activeId="t1"
+          onSelect={onSelect}
+        />
+      );
+    }
+
+    expect(screen.getByRole('tab', { name: 'Tab 1' })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Tab 2/ })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Tab 3/ })).toBeInTheDocument();
+  });
+
   it('forwards optional title, suffix, and className on TabBarItem', () => {
     render(
       <TabBar

@@ -55,7 +55,7 @@
 .menuItem:hover:not(:disabled),
 .menuItem:focus-visible:not(:disabled) {
   background-color: var(--vs-accent);
-  color: var(--vs-fg-active);
+  color: var(--vs-fg-on-accent);
   outline: none;
 }
 
@@ -66,7 +66,7 @@
 .hoverDanger:hover:not(:disabled),
 .hoverDanger:focus-visible:not(:disabled) {
   background-color: var(--vs-bg-danger-hover);
-  color: var(--vs-fg-active);
+  color: var(--vs-fg-on-accent);
 }
 
 .menuItem:disabled {
@@ -110,7 +110,7 @@
 
 .menuItem:hover:not(:disabled) .shortcut,
 .menuItem:focus-visible:not(:disabled) .shortcut {
-  color: var(--vs-fg-active);
+  color: var(--vs-fg-on-accent);
 }
 
 .trailingIcon {
@@ -122,5 +122,5 @@
 
 .menuItem:hover:not(:disabled) .trailingIcon,
 .menuItem:focus-visible:not(:disabled) .trailingIcon {
-  color: var(--vs-fg-active);
+  color: var(--vs-fg-on-accent);
 }

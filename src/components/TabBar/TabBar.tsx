@@ -86,13 +86,13 @@ export function TabBar({
     const container = tabsAreaRef.current;
     const measure = measureRef.current;
     if (!container || !measure) {
-      setVisibleCount(items.length);
+      setVisibleCount((prev) => (prev === items.length ? prev : items.length));
       return;
     }
 
     const availableWidth = container.clientWidth;
     if (availableWidth <= 0) {
-      setVisibleCount(items.length);
+      setVisibleCount((prev) => (prev === items.length ? prev : items.length));
       return;
     }
 
@@ -101,7 +101,7 @@ export function TabBar({
     const totalWidth = widths.reduce((sum, w) => sum + w, 0);
 
     if (totalWidth <= availableWidth) {
-      setVisibleCount(items.length);
+      setVisibleCount((prev) => (prev === items.length ? prev : items.length));
       return;
     }
 
@@ -118,12 +118,26 @@ export function TabBar({
       }
     }
 
-    setVisibleCount(Math.max(1, count));
+    const next = Math.max(1, count);
+    setVisibleCount((prev) => (prev === next ? prev : next));
   }, [items.length]);
+
+  const itemsKey = useMemo(
+    () =>
+      items
+        .map(
+          (item) =>
+            `${item.id}:${item.label}:${item.closable ? 1 : 0}:${
+              item.dirty ? 1 : 0
+            }`
+        )
+        .join('|'),
+    [items]
+  );
 
   useLayoutEffect(() => {
     computeOverflow();
-  }, [computeOverflow, items]);
+  }, [computeOverflow, itemsKey]);
 
   useEffect(() => {
     const container = tabsAreaRef.current;

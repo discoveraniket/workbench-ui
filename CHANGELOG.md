@@ -5,6 +5,18 @@ All notable changes to `@discoveraniket/workbench-ui` are documented in this fil
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- `TabBar`: fixed `useLayoutEffect` infinite update loop ("Maximum update depth exceeded") when a parent re-renders with a new `items` array reference containing the same tabs. `setVisibleCount` now bails out via a functional update when the computed count is unchanged, and the layout effect keys on a serialized tab identity/label/flags string instead of raw `items` identity.
+
+### Added
+
+- Theme tokens `--vs-bg-backdrop` (`#000000`), `--vs-fg-reasoning` (`#a78bfa`), and `--vs-fg-on-accent` (`#ffffff`) in `src/styles/theme.css`.
+- Built-in `:root[data-theme="light"]` overrides (VS Code Light Modern surfaces, borders, interactive states, shadows, semantic tokens, typography). `--vs-fg-on-accent` stays `#ffffff` in both themes.
+- `MenuPanel` hover/focus states and `ActivityBar` badge now use `--vs-fg-on-accent` for foreground text on `--vs-accent` and `--vs-bg-danger-hover` backgrounds, keeping Light theme contrast crisp.
+
 ## [0.3.0] - 2026-12-26
 
 ### Added

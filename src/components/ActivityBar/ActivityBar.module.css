@@ -69,7 +69,7 @@
   padding: 0 4px;
   border-radius: 999px;
   background-color: var(--vs-accent);
-  color: var(--vs-fg-active);
+  color: var(--vs-fg-on-accent);
   font-size: 9px;
   font-weight: 600;
   line-height: 15px;
