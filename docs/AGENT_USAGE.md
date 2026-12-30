@@ -40,8 +40,6 @@ Import everything from `@discoveraniket/workbench-ui`:
 | `StatusBar` / `StatusBarItem`     | Compact `22px` status bar with `left`, optional `center`, and `right` slots.                                                                                                                                                                                                                                                                                      |
 | `EditorWatermark`                 | Empty editor watermark with centered dimmed actions and bordered `<kbd>` shortcut chips (`logo`, `items`).                                                                                                                                                                                                                                                        |
 | `WelcomePage`                     | Generic responsive 2-column welcome page (`title`, `subtitle`, `startItems`, `recentItems`, `recentEmptyText`, `cards`, `showOnStartup`, `onShowOnStartupChange`).                                                                                                                                                                                                |
-| `EditorWatermark`                 | Empty editor watermark with centered dimmed actions and bordered `<kbd>` shortcut chips (`logo`, `items`). |
-| `WelcomePage`                     | Generic responsive 2-column welcome page (`title`, `subtitle`, `startItems`, `recentItems`, `recentEmptyText`, `cards`, `showOnStartup`, `onShowOnStartupChange`). |
 
 ## 4. Menu Contract (`MenuEntry[]`)
 

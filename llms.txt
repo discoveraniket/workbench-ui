@@ -1,0 +1,15 @@
+# @discoveraniket/workbench-ui
+
+> Reusable, generic VS Code-inspired workbench shell built with React, TypeScript, CSS Modules, and CSS custom properties.
+
+## Documentation
+
+- [README.md](README.md): Overview, quick start, exports summary, and theming example.
+- [docs/AGENT_USAGE.md](docs/AGENT_USAGE.md): Consumer integration guide, components, `MenuEntry[]` contract, theme tokens, and gotchas.
+- [AGENTS.md](AGENTS.md): Rules, commands, and critical library notes for coding agents working in this repository.
+- [docs/REPO_STRUCTURE.md](docs/REPO_STRUCTURE.md): Root directory allowlist, component conventions, and maintenance checklists.
+
+## Public API & Tokens
+
+- [src/index.ts](src/index.ts): Public library entry point (all exported components and TypeScript types).
+- [src/styles/theme.css](src/styles/theme.css): Single source of truth for `--vs-*` CSS custom properties.

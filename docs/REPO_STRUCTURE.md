@@ -1,6 +1,6 @@
 # Repository Structure & Root Maintenance Guide
 
-This document defines how `VS_UI` is organized and how to keep the repository root clean and agent-friendly over time.
+This document defines how `@discoveraniket/workbench-ui` is organized and how to keep the repository root clean and agent-friendly over time.
 
 ## Root Directory Allowlist
 
@@ -8,9 +8,11 @@ Only standard project entry, configuration, and top-level documentation files be
 
 - `AGENTS.md` — concise rules, commands, and critical library/API notes for AI agents
 - `CHANGELOG.md` — SemVer release notes (Keep a Changelog format)
+- `llms.txt` — concise AI-friendly documentation and API index
 - `README.md` — project overview, quick start, scripts, and links to docs
 - `index.html` — Vite playground entry HTML
 - `package.json` / `package-lock.json` — dependencies, library `exports`, and scripts
+- `knip.json` — Knip unused file, export, and dependency check configuration
 - `tsconfig.json` — TypeScript configuration
 - `vite.config.ts` — Vite app/library build and Vitest configuration
 - `eslint.config.js` — ESLint 9 flat config
