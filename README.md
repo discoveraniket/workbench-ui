@@ -14,13 +14,14 @@ npm run dev
 | Command                | Description                                                  |
 | ---------------------- | ------------------------------------------------------------ |
 | `npm run dev`          | Start the local Vite playground                              |
-| `npm run check`        | Run `typecheck`, `lint`, `format:check`, `test`, and `build` |
-| `npm run typecheck`    | Run TypeScript type checking (`tsc --noEmit`)                |
-| `npm run lint`         | Lint source and test files with ESLint                       |
-| `npm run format`       | Format files with Prettier                                   |
-| `npm run format:check` | Verify formatting with Prettier                              |
-| `npm run test`         | Run component and utility tests with Vitest                  |
-| `npm run build`        | Build ESM/CJS library bundles, CSS, and `.d.ts` declarations |
+| `npm run check`        | Run `typecheck`, `lint`, `format:check`, `test`, `knip`, and `build` |
+| `npm run typecheck`    | Run TypeScript type checking (`tsc --noEmit`)                        |
+| `npm run lint`         | Lint source and test files with ESLint                               |
+| `npm run format`       | Format files with Prettier                                           |
+| `npm run format:check` | Verify formatting with Prettier                                      |
+| `npm run test`         | Run component and utility tests with Vitest                          |
+| `npm run knip`         | Find unused files, exports, and dependencies                         |
+| `npm run build`        | Build ESM/CJS library bundles, CSS, and `.d.ts` declarations         |
 
 ## Exports
 
@@ -96,6 +97,7 @@ Override any `--vs-*` custom property **after** importing `@discoveraniket/workb
 ## Documentation
 
 - [AGENTS.md](AGENTS.md) — rules, commands, and critical library notes for AI coding agents
+- [llms.txt](llms.txt) — concise AI-friendly documentation and API index
 - [CHANGELOG.md](CHANGELOG.md) — release history (Keep a Changelog / SemVer)
 - [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md) — project purpose, scope, and constraints
 - [docs/REPO_STRUCTURE.md](docs/REPO_STRUCTURE.md) — root allowlist, directory conventions, and maintenance checklists

@@ -42,9 +42,10 @@ Foundational guidelines for AI coding agents working in this repository. These r
 - **Design tokens:** All theme colors, borders, spacing, chrome heights, and typography live in `src/styles/theme.css`.
 - **Commands:**
   - `npm run dev` — start Vite dev playground
-  - `npm run check` — full gate (`typecheck` → `lint` → `format:check` → `test` → `build`)
+  - `npm run check` — full gate (`typecheck` → `lint` → `format:check` → `test` → `knip` → `build`)
   - `npm run typecheck` — `tsc --noEmit`
   - `npm run lint` — ESLint across the repo
   - `npm run format` / `npm run format:check` — Prettier write / check
   - `npm run test` — Vitest (`vitest run`)
+  - `npm run knip` — check for unused files, exports, and dependencies
   - `npm run build` — Vite library build + `.d.ts` declaration generation
