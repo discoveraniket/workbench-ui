@@ -28,7 +28,6 @@
   --vs-bg-menu: #252526;
   --vs-border-menu: #454545;
   --vs-border-separator: #333333;
-  --vs-shadow-menu: 0 4px 12px rgba(0, 0, 0, 0.45);
   --vs-shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.5);
   --vs-accent: #0078d4;
   --vs-radius-sm: 4px;
@@ -37,8 +36,11 @@
   /* Semantic feedback tokens */
   --vs-fg-danger: #f87171;
   --vs-bg-danger-hover: #c93c37;
+  /* @public-token */
   --vs-fg-success: #4ec9b0;
+  /* @public-token */
   --vs-fg-warning: #e5c07b;
+  /* @public-token */
   --vs-fg-info: #58a6ff;
 
   /* Typography */
@@ -51,7 +53,9 @@
   --vs-font-size-ui: 13px;
 
   /* Backdrop, reasoning, and accent foreground tokens */
+  /* @public-token */
   --vs-bg-backdrop: #000000;
+  /* @public-token */
   --vs-fg-reasoning: #a78bfa;
   --vs-fg-on-accent: #ffffff;
 }
@@ -75,7 +79,6 @@
   --vs-bg-hover: rgba(0, 0, 0, 0.06);
   --vs-bg-active: rgba(0, 0, 0, 0.12);
   --vs-bg-menu: #f3f3f3;
-  --vs-shadow-menu: 0 4px 12px rgba(0, 0, 0, 0.16);
   --vs-shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.2);
   --vs-accent: #005fb8;
   --vs-bg-backdrop: #000000;

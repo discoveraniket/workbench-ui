@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- **Breaking:** Removed unused `--vs-shadow-menu` CSS token from `src/styles/theme.css`.
+  - **Migration:** Replace any `var(--vs-shadow-menu)` references or overrides in consuming apps with `var(--vs-shadow-popover)` (already used by `MenuPanel`).
+
 ### Fixed
 
 - `TabBar`: fixed `useLayoutEffect` infinite update loop ("Maximum update depth exceeded") when a parent re-renders with a new `items` array reference containing the same tabs. `setVisibleCount` now bails out via a functional update when the computed count is unchanged, and the layout effect keys on a serialized tab identity/label/flags string instead of raw `items` identity.

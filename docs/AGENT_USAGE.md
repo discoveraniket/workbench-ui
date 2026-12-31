@@ -75,12 +75,14 @@ const items: MenuEntry[] = [
 
 ## 5. Theme Tokens (`theme.css`)
 
-- Surfaces: `--vs-bg-workbench`, `--vs-bg-surface`, `--vs-bg-editor`, `--vs-bg-tabbar`, `--vs-bg-menu`, `--vs-bg-hover`, `--vs-bg-active`
+- Surfaces: `--vs-bg-workbench`, `--vs-bg-surface`, `--vs-bg-editor`, `--vs-bg-tabbar`, `--vs-bg-menu`, `--vs-bg-hover`, `--vs-bg-active`, `--vs-bg-backdrop`
 - Borders & framing: `--vs-border-subtle`, `--vs-border-menu`, `--vs-border-separator`, `--vs-shell-padding`, `--vs-shell-gap`, `--vs-panel-radius`, `--vs-radius-sm`, `--vs-radius-md`
-- Shadows: `--vs-shadow-menu`, `--vs-shadow-popover`
-- Semantic: `--vs-accent`, `--vs-fg-danger`, `--vs-bg-danger-hover`, `--vs-fg-success`, `--vs-fg-warning`, `--vs-fg-info`
+- Shadows: `--vs-shadow-popover`
+- Semantic: `--vs-accent`, `--vs-fg-on-accent`, `--vs-fg-danger`, `--vs-bg-danger-hover`, `--vs-fg-success`, `--vs-fg-warning`, `--vs-fg-info`, `--vs-fg-reasoning`
 - Dimensions: `--vs-titlebar-height`, `--vs-pane-header-height`, `--vs-tabbar-height`, `--vs-statusbar-height`, `--vs-activitybar-width`
 - Typography: `--vs-fg-primary`, `--vs-fg-active`, `--vs-fg-muted`, `--vs-font-ui`, `--vs-font-size-ui`
+
+_(`--vs-fg-success`, `--vs-fg-warning`, `--vs-fg-info`, `--vs-bg-backdrop`, and `--vs-fg-reasoning` are marked `/* @public-token */` in `src/styles/theme.css` so consuming apps can rely on them.)_
 
 ### Switching Themes (`data-theme` & Optional `useWorkbenchTheme`)
 

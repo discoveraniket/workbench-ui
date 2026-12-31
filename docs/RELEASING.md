@@ -37,6 +37,6 @@
   ```
 - **Stepping stone (from public GitHub tag):**
   ```bash
-  npm install github:discoveraniket/workbench-ui#v0.2.0
+  npm install github:discoveraniket/workbench-ui#v<version>
   ```
   Avoid `file:../...` links in hosted CI/CD environments (such as Render), which cannot access sibling local directories.

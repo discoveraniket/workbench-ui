@@ -4,12 +4,12 @@
 
 ## Documentation
 
-- [README.md](README.md): Overview, quick start, exports summary, and theming example.
-- [docs/AGENT_USAGE.md](docs/AGENT_USAGE.md): Consumer integration guide, components, `MenuEntry[]` contract, theme tokens, and gotchas.
-- [AGENTS.md](AGENTS.md): Rules, commands, and critical library notes for coding agents working in this repository.
+- [docs/AGENT_USAGE.md](docs/AGENT_USAGE.md): Canonical consumer integration guide (components, `MenuEntry[]` contract, theme tokens, gotchas).
+- [README.md](README.md): Overview, quick start, scripts, and theming example.
+- [AGENTS.md](AGENTS.md): Rules, inner-loop commands, and task-based doc routing for coding agents working in this repo.
 - [docs/REPO_STRUCTURE.md](docs/REPO_STRUCTURE.md): Root directory allowlist, component conventions, and maintenance checklists.
 
 ## Public API & Tokens
 
-- [src/index.ts](src/index.ts): Public library entry point (all exported components and TypeScript types).
-- [src/styles/theme.css](src/styles/theme.css): Single source of truth for `--vs-*` CSS custom properties.
+- [src/index.ts](src/index.ts): Public library entry point (all exported components, hooks, and TypeScript types).
+- [src/styles/theme.css](src/styles/theme.css): Single source of truth for `--vs-*` CSS custom properties (`/* @public-token */` marks consumer-only tokens).

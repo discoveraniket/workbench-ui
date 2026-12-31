@@ -23,6 +23,33 @@ export default tseslint.config(
         'warn',
         { allowConstantExport: true },
       ],
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'react-resizable-panels',
+              importNames: [
+                'PanelGroup',
+                'PanelResizeHandle',
+                'PanelGroupProps',
+                'PanelResizeHandleProps',
+              ],
+              message:
+                'Use react-resizable-panels v4 exports (Group, Panel, Separator, orientation) instead of legacy v2 names.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    extends: [js.configs.recommended],
+    files: ['scripts/**/*.mjs'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'module',
+      globals: globals.node,
     },
   }
 );

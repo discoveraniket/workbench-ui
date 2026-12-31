@@ -10,7 +10,14 @@ export default defineConfig({
     dts({
       insertTypesEntry: true,
       include: ['src'],
-      exclude: ['src/**/*.test.tsx', 'src/test/**'],
+      exclude: [
+        'src/**/*.test.ts',
+        'src/**/*.test.tsx',
+        'src/test/**',
+        'src/App.tsx',
+        'src/main.tsx',
+        'src/playground/**',
+      ],
     }),
     {
       name: 'copy-theme-css',

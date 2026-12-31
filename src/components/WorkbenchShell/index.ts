@@ -5,4 +5,4 @@ export type {
   WorkbenchMaximizedPane,
   WorkbenchPaneSize,
   WorkbenchShellProps,
-} from './WorkbenchShell';
+} from './types';

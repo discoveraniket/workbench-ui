@@ -33,19 +33,18 @@ Foundational guidelines for AI coding agents working in this repository. These r
 
 ## 6. Project Context
 
-- **Docs:** Read [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md) for product scope and UI constraints, [docs/REPO_STRUCTURE.md](docs/REPO_STRUCTURE.md) for directory conventions and root hygiene rules, [docs/AGENT_USAGE.md](docs/AGENT_USAGE.md) for consumer integration, and [docs/RELEASING.md](docs/RELEASING.md) for SemVer releases.
 - **Package:** `@discoveraniket/workbench-ui` (`react-resizable-panels` v4, `lucide-react` peer dep, CSS Modules + `src/styles/theme.css`).
-- **Critical library notes:**
-  - `react-resizable-panels` v4 uses `Group`, `Panel`, `Separator`, and `orientation` — **not** v2's `PanelGroup`, `PanelResizeHandle`, or `direction`.
-  - Menus (`OverflowMenu`, `ContextMenu`) use `MenuEntry[]` directly (`heading`, `separator`, `item`, `tone: 'default' | 'danger'`). No legacy `OverflowMenuItem` or `separatorBefore`.
+- **Scope boundary:** Library API lives in `src/index.ts`. `src/App.tsx`, `src/main.tsx`, and `src/playground/` are dev playground only (not published).
+- **Enforced by tooling (do not duplicate in prose):** ESLint blocks legacy `react-resizable-panels` v2 imports; `npm run check:contracts` enforces CSS token hygiene, `docs/AGENT_USAGE.md` coverage, and version-tag consistency; `knip` catches dead files/exports/deps.
 - **Component convention:** `src/components/<Name>/` with `<Name>.tsx`, `<Name>.module.css`, `<Name>.test.tsx`, and `index.ts`, re-exported from `src/index.ts`.
-- **Design tokens:** All theme colors, borders, spacing, chrome heights, and typography live in `src/styles/theme.css`.
-- **Commands:**
-  - `npm run dev` — start Vite dev playground
-  - `npm run check` — full gate (`typecheck` → `lint` → `format:check` → `test` → `knip` → `build`)
-  - `npm run typecheck` — `tsc --noEmit`
-  - `npm run lint` — ESLint across the repo
-  - `npm run format` / `npm run format:check` — Prettier write / check
-  - `npm run test` — Vitest (`vitest run`)
-  - `npm run knip` — check for unused files, exports, and dependencies
-  - `npm run build` — Vite library build + `.d.ts` declaration generation
+- **Inner-loop commands:**
+  - Single test (quiet): `npx vitest run src/components/<Name>/<Name>.test.tsx --reporter=dot`
+  - Fast loop: `npm run check:fast` (`typecheck` + `eslint` + `vitest --reporter=dot`)
+  - Full gate (before finishing): `npm run check` (includes `format:check`, `knip`, `check:contracts`, and `build`)
+- **Read docs on demand only:**
+  | Task                                   | Read                                             |
+  | -------------------------------------- | ------------------------------------------------ |
+  | Adding/moving files or root config     | [docs/REPO_STRUCTURE.md](docs/REPO_STRUCTURE.md) |
+  | UI scope / generic-shell questions     | [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md)   |
+  | Consumer API, `MenuEntry[]`, or tokens | [docs/AGENT_USAGE.md](docs/AGENT_USAGE.md)       |
+  | Versioning / npm publishing            | [docs/RELEASING.md](docs/RELEASING.md)           |

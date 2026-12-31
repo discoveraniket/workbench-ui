@@ -19,7 +19,9 @@ Only standard project entry, configuration, and top-level documentation files be
 - `.prettierrc` / `.prettierignore` — Prettier formatting config
 - `.editorconfig` — cross-editor indentation and line-ending rules
 - `.gitignore` — ignored paths (`node_modules/`, `dist/`, logs, env/editor files)
+- `.github/` — CI workflows (e.g. `workflows/ci.yml`)
 - `docs/` — detailed reference documentation (`PROJECT_BRIEF.md`, `REPO_STRUCTURE.md`, `RELEASING.md`, `AGENT_USAGE.md`)
+- `scripts/` — zero-dependency repo verification scripts (e.g. `check-repo-contracts.mjs`)
 - `src/` — all source code, styles, and colocated tests
 - Generated (ignored): `node_modules/`, `dist/`
 
@@ -33,7 +35,7 @@ Only standard project entry, configuration, and top-level documentation files be
 
 - `docs/` — persistent project documentation and architecture/maintenance guides.
 - `src/index.ts` — public library entry point (exports all public components and prop types).
-- `src/main.tsx` / `src/App.tsx` — minimal Vite dev playground preview.
+- `src/main.tsx` / `src/App.tsx` — minimal Vite dev playground preview (playground-only fixtures/styles in `src/playground/`; excluded from library `.d.ts` build).
 - `src/styles/theme.css` — **single source of truth** for CSS custom properties (design tokens).
 - `src/styles/global.css` — minimal box-sizing/reset and viewport base styles.
 - `src/hooks/` — optional reusable React hooks (e.g. `useWorkbenchTheme`) with colocated unit tests.

@@ -10,7 +10,7 @@ Create a reusable, non-functional UI template whose overall layout closely match
 - Focus on the arrangement, proportions, and hierarchy of the main interface regions.
 - Keep the shell generic and reusable; project-specific buttons, labels, icons, content, and behaviors can be added by a consuming project.
 - Do not assume a particular project domain or populate the template with product-specific controls.
-- **Important**: We are building this shell from scratch. so no need fallback, backward compatibility or anythings else. Do everything from ground up.
+- **No backward compatibility / legacy fallbacks (`0.x`):** Breaking changes are fine while on `0.x` — do not add legacy fallbacks or shims. Follow [RELEASING.md](RELEASING.md) to bump the minor version, and record every break with a brief migration note in [CHANGELOG.md](../CHANGELOG.md).
 
 ## Reuse and Adaptation
 
