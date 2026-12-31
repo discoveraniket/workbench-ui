@@ -11,9 +11,9 @@ npm run dev
 
 ## Scripts
 
-| Command                | Description                                                  |
-| ---------------------- | ------------------------------------------------------------ |
-| `npm run dev`          | Start the local Vite playground                              |
+| Command                | Description                                                          |
+| ---------------------- | -------------------------------------------------------------------- |
+| `npm run dev`          | Start the local Vite playground                                      |
 | `npm run check`        | Run `typecheck`, `lint`, `format:check`, `test`, `knip`, and `build` |
 | `npm run typecheck`    | Run TypeScript type checking (`tsc --noEmit`)                        |
 | `npm run lint`         | Lint source and test files with ESLint                               |

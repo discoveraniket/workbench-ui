@@ -22,7 +22,10 @@ import { StatusBar, StatusBarItem } from './components/StatusBar';
 import { TabBar, type TabBarItem } from './components/TabBar';
 import { TitleBarControls } from './components/TitleBarControls';
 import { WelcomePage } from './components/WelcomePage';
-import { WorkbenchShell } from './components/WorkbenchShell';
+import {
+  WorkbenchShell,
+  type WorkbenchMaximizedPane,
+} from './components/WorkbenchShell';
 
 const sampleMenuItems: MenuEntry[] = [
   { kind: 'heading', id: 'grp-1', label: 'Actions' },
@@ -104,6 +107,8 @@ export function App() {
   const [showPrimarySideBar, setShowPrimarySideBar] = useState(true);
   const [showBottomPanel, setShowBottomPanel] = useState(true);
   const [showSecondarySideBar, setShowSecondarySideBar] = useState(true);
+  const [maximizedPane, setMaximizedPane] =
+    useState<WorkbenchMaximizedPane>(null);
   const [activeRail, setActiveRail] = useState(activityViews[0].id);
   const [editorTabs, setEditorTabs] = useState<TabBarItem[]>(initialEditorTabs);
   const [activeEditorTab, setActiveEditorTab] = useState('welcome');
@@ -118,6 +123,65 @@ export function App() {
   const activeView =
     activityViews.find((view) => view.id === activeRail) ?? activityViews[0];
 
+  const toggleMaximize = (pane: Exclude<WorkbenchMaximizedPane, null>) => {
+    setMaximizedPane((prev) => (prev === pane ? null : pane));
+  };
+
+  const toggleRegion = (region: 'primary' | 'bottom' | 'secondary') => {
+    if (region === 'primary') {
+      if (
+        maximizedPane === 'editorArea' ||
+        maximizedPane === 'secondarySideBar'
+      ) {
+        setMaximizedPane(null);
+        setShowPrimarySideBar(true);
+        return;
+      }
+      setShowPrimarySideBar((prev) => !prev);
+      return;
+    }
+
+    if (region === 'bottom') {
+      if (
+        maximizedPane === 'editorArea' ||
+        maximizedPane === 'secondarySideBar'
+      ) {
+        setMaximizedPane(null);
+        setShowBottomPanel(true);
+        return;
+      }
+      if (maximizedPane === 'bottomPanel') {
+        setMaximizedPane(null);
+        setShowBottomPanel(false);
+        return;
+      }
+      setShowBottomPanel((prev) => !prev);
+      return;
+    }
+
+    if (maximizedPane === 'editorArea') {
+      setMaximizedPane(null);
+      setShowSecondarySideBar(true);
+      return;
+    }
+    if (maximizedPane === 'secondarySideBar') {
+      setMaximizedPane(null);
+      setShowSecondarySideBar(false);
+      return;
+    }
+    setShowSecondarySideBar((prev) => !prev);
+  };
+
+  const closeBottomPanel = () => {
+    setShowBottomPanel(false);
+    setMaximizedPane((prev) => (prev === 'bottomPanel' ? null : prev));
+  };
+
+  const closeSecondarySideBar = () => {
+    setShowSecondarySideBar(false);
+    setMaximizedPane((prev) => (prev === 'secondarySideBar' ? null : prev));
+  };
+
   const handleCloseEditorTab = (tabId: string) => {
     setEditorTabs((prev) => {
       const idx = prev.findIndex((t) => t.id === tabId);
@@ -125,6 +189,11 @@ export function App() {
       if (tabId === activeEditorTab) {
         const fallback = next[Math.min(idx, next.length - 1)];
         setActiveEditorTab(fallback?.id ?? '');
+      }
+      if (next.length === 0) {
+        setMaximizedPane((current) =>
+          current === 'editorArea' ? null : current
+        );
       }
       return next;
     });
@@ -144,14 +213,15 @@ export function App() {
       showPrimarySideBar={showPrimarySideBar}
       showBottomPanel={showBottomPanel}
       showSecondarySideBar={showSecondarySideBar}
+      maximizedPane={maximizedPane}
       onPrimarySideBarCollapseChange={(collapsed) => {
         if (collapsed) setShowPrimarySideBar(false);
       }}
       onBottomPanelCollapseChange={(collapsed) => {
-        if (collapsed) setShowBottomPanel(false);
+        if (collapsed) closeBottomPanel();
       }}
       onSecondarySideBarCollapseChange={(collapsed) => {
-        if (collapsed) setShowSecondarySideBar(false);
+        if (collapsed) closeSecondarySideBar();
       }}
       titleBar={
         <div
@@ -184,15 +254,11 @@ export function App() {
 
           <TitleBarControls
             showPrimarySideBar={showPrimarySideBar}
-            onTogglePrimarySideBar={() =>
-              setShowPrimarySideBar((prev) => !prev)
-            }
+            onTogglePrimarySideBar={() => toggleRegion('primary')}
             showBottomPanel={showBottomPanel}
-            onToggleBottomPanel={() => setShowBottomPanel((prev) => !prev)}
+            onToggleBottomPanel={() => toggleRegion('bottom')}
             showSecondarySideBar={showSecondarySideBar}
-            onToggleSecondarySideBar={() =>
-              setShowSecondarySideBar((prev) => !prev)
-            }
+            onToggleSecondarySideBar={() => toggleRegion('secondary')}
             leadingActions={
               <ActionButton
                 label="Customize layout"
@@ -276,6 +342,8 @@ export function App() {
                 />
               }
               menuItems={sampleMenuItems}
+              isMaximized={maximizedPane === 'editorArea'}
+              onToggleMaximize={() => toggleMaximize('editorArea')}
             />
           )}
 
@@ -361,8 +429,9 @@ export function App() {
               <ActionButton label="New item" icon={<Plus size={14} />} />
             }
             menuItems={sampleMenuItems}
-            onToggleMaximize={() => {}}
-            onClose={() => setShowBottomPanel(false)}
+            isMaximized={maximizedPane === 'bottomPanel'}
+            onToggleMaximize={() => toggleMaximize('bottomPanel')}
+            onClose={closeBottomPanel}
           />
           <PanelLabel text="Bottom Panel" />
         </div>
@@ -379,8 +448,9 @@ export function App() {
               <ActionButton label="New item" icon={<Plus size={14} />} />
             }
             menuItems={sampleMenuItems}
-            onToggleMaximize={() => {}}
-            onClose={() => setShowSecondarySideBar(false)}
+            isMaximized={maximizedPane === 'secondarySideBar'}
+            onToggleMaximize={() => toggleMaximize('secondarySideBar')}
+            onClose={closeSecondarySideBar}
           />
           <PanelLabel text="Secondary Side Bar" />
         </div>

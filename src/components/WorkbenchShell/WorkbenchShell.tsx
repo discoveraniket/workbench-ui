@@ -1,8 +1,38 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Group, Panel, usePanelRef } from 'react-resizable-panels';
+import {
+  Group,
+  Panel,
+  usePanelRef,
+  type Layout,
+  type LayoutChangedMeta,
+} from 'react-resizable-panels';
 import { PaneCard } from '../PaneCard';
 import { ResizeHandle } from '../ResizeHandle';
 import styles from './WorkbenchShell.module.css';
+
+type SavedLayouts = Partial<Record<'middle' | 'center' | 'outer', Layout>>;
+
+function layoutsEqual(a: Layout | undefined, b: Layout): boolean {
+  if (!a) return false;
+  const aKeys = Object.keys(a);
+  const bKeys = Object.keys(b);
+  if (aKeys.length !== bKeys.length) return false;
+  return bKeys.every((key) => a[key] === b[key]);
+}
+
+function getValidDefaultLayout(
+  saved: Layout | undefined,
+  expectedIds: string[]
+): Layout | undefined {
+  if (!saved) return undefined;
+  const savedKeys = Object.keys(saved);
+  if (savedKeys.length !== expectedIds.length) return undefined;
+  return expectedIds.every((id) =>
+    Object.prototype.hasOwnProperty.call(saved, id)
+  )
+    ? saved
+    : undefined;
+}
 
 /** Size constraints for a resizable workbench pane (numbers = px, strings = CSS units like '%'). */
 export interface WorkbenchPaneSize {
@@ -22,7 +52,8 @@ export interface WorkbenchLayoutConfig {
 }
 
 /** Pane currently expanded to fill its container area. */
-export type WorkbenchMaximizedPane = 'bottomPanel' | 'secondarySideBar' | null;
+export type WorkbenchMaximizedPane =
+  'editorArea' | 'bottomPanel' | 'secondarySideBar' | null;
 
 /** Horizontal placement of the bottom panel (`center` between sidebars, `full` across entire width). */
 export type WorkbenchBottomPanelPosition = 'center' | 'full';
@@ -59,7 +90,7 @@ export interface WorkbenchShellProps {
   collapsible?: boolean;
   /** Horizontal span of the bottom panel (`'center'` or `'full'`). Defaults to `'center'`. */
   bottomPanelPosition?: WorkbenchBottomPanelPosition;
-  /** Temporarily maximizes the bottom panel or secondary side bar. */
+  /** Temporarily maximizes the editor area, bottom panel, or secondary side bar. */
   maximizedPane?: WorkbenchMaximizedPane;
   /** Called when the primary side bar collapses or expands via dragging. */
   onPrimarySideBarCollapseChange?: (collapsed: boolean) => void;
@@ -108,35 +139,62 @@ export function WorkbenchShell({
   const [isPrimaryCollapsed, setIsPrimaryCollapsed] = useState(false);
   const [isBottomCollapsed, setIsBottomCollapsed] = useState(false);
   const [isSecondaryCollapsed, setIsSecondaryCollapsed] = useState(false);
-
-  useEffect(() => {
-    if (!showPrimarySideBar) setIsPrimaryCollapsed(false);
-  }, [showPrimarySideBar]);
-
-  useEffect(() => {
-    if (!showBottomPanel) setIsBottomCollapsed(false);
-  }, [showBottomPanel]);
-
-  useEffect(() => {
-    if (!showSecondarySideBar) setIsSecondaryCollapsed(false);
-  }, [showSecondarySideBar]);
+  const [savedLayouts, setSavedLayouts] = useState<SavedLayouts>({});
 
   const primaryDefault = layout?.primarySideBar?.defaultSize ?? '20%';
   const editorDefault = layout?.editorArea?.defaultSize ?? '72%';
   const bottomDefault = layout?.bottomPanel?.defaultSize ?? '28%';
   const secondaryDefault = layout?.secondarySideBar?.defaultSize ?? '20%';
 
+  const isFullBottom = bottomPanelPosition === 'full';
+  const isEditorMaximized = maximizedPane === 'editorArea';
   const isSecondaryMaximized =
     maximizedPane === 'secondarySideBar' && showSecondarySideBar;
   const isBottomMaximized = maximizedPane === 'bottomPanel' && showBottomPanel;
+
+  const isPrimaryMounted =
+    showPrimarySideBar &&
+    !isEditorMaximized &&
+    !isSecondaryMaximized &&
+    !(isFullBottom && isBottomMaximized);
+  const isBottomMounted =
+    showBottomPanel && !isEditorMaximized && !isSecondaryMaximized;
+  const isSecondaryMounted =
+    showSecondarySideBar &&
+    !isEditorMaximized &&
+    !(isFullBottom && isBottomMaximized);
+
+  useEffect(() => {
+    if (!isPrimaryMounted) setIsPrimaryCollapsed(false);
+  }, [isPrimaryMounted]);
+
+  useEffect(() => {
+    if (!isBottomMounted) setIsBottomCollapsed(false);
+  }, [isBottomMounted]);
+
+  useEffect(() => {
+    if (!isSecondaryMounted) setIsSecondaryCollapsed(false);
+  }, [isSecondaryMounted]);
+
+  const saveLayout = (key: keyof SavedLayouts, next: Layout) => {
+    setSavedLayouts((prev) =>
+      layoutsEqual(prev[key], next) ? prev : { ...prev, [key]: next }
+    );
+  };
 
   const rootClassName = className
     ? `${styles.container} ${className}`
     : styles.container;
 
-  const effectivePrimaryVisible = showPrimarySideBar && !isSecondaryMaximized;
-  const effectiveActivityVisible = showActivityBar && !isSecondaryMaximized;
-  const hasHorizontalSides = effectivePrimaryVisible || showSecondarySideBar;
+  const hasHorizontalSides = showPrimarySideBar || showSecondarySideBar;
+
+  const standaloneActivityRail = showActivityBar ? (
+    <PaneCard variant="surface" className={styles.activityRailCard}>
+      <nav className={styles.activityBarSolo} aria-label="Activity bar">
+        {activityBar}
+      </nav>
+    </PaneCard>
+  ) : null;
 
   const editorCard = (
     <PaneCard variant="editor" className={styles.panelFill}>
@@ -165,16 +223,54 @@ export function WorkbenchShell({
     </PaneCard>
   );
 
-  const isFullBottom = bottomPanelPosition === 'full';
-
-  const handleBottomLayoutChanged = () => {
+  const handleBottomLayoutChanged = (
+    key: 'center' | 'outer',
+    nextLayout: Layout,
+    meta: LayoutChangedMeta
+  ) => {
     const next = Boolean(bottomRef.current?.isCollapsed());
+    if (!next) {
+      saveLayout(key, meta.requestedLayout ?? nextLayout);
+    }
     setIsBottomCollapsed((prev) => {
       if (prev !== next) {
         onBottomPanelCollapseChange?.(next);
       }
       return next;
     });
+  };
+
+  const handleMiddleLayoutChanged = (
+    nextLayout: Layout,
+    meta: LayoutChangedMeta
+  ) => {
+    const nextPrimary = showPrimarySideBar
+      ? Boolean(primaryRef.current?.isCollapsed())
+      : false;
+    const nextSecondary = showSecondarySideBar
+      ? Boolean(secondaryRef.current?.isCollapsed())
+      : false;
+
+    if (!nextPrimary && !nextSecondary) {
+      saveLayout('middle', meta.requestedLayout ?? nextLayout);
+    }
+
+    if (showPrimarySideBar) {
+      setIsPrimaryCollapsed((prev) => {
+        if (prev !== nextPrimary) {
+          onPrimarySideBarCollapseChange?.(nextPrimary);
+        }
+        return nextPrimary;
+      });
+    }
+    if (showSecondarySideBar) {
+      setIsSecondaryCollapsed((prev) => {
+        if (prev !== nextSecondary) {
+          onSecondarySideBarCollapseChange?.(nextSecondary);
+        }
+        return nextSecondary;
+      });
+    }
   };
 
   const bottomHandle = (
@@ -202,38 +298,55 @@ export function WorkbenchShell({
     </Panel>
   );
 
-  const centerContent =
-    isBottomMaximized && !isFullBottom ? (
-      <div className={styles.centerColumn}>{bottomCard}</div>
-    ) : !isFullBottom && showBottomPanel ? (
-      <Group
-        id="vs-center-group"
-        orientation="vertical"
-        className={styles.centerColumn}
-        onLayoutChanged={handleBottomLayoutChanged}
-      >
-        <Panel
-          id="editor-area"
-          defaultSize={editorDefault}
-          minSize={layout?.editorArea?.minSize ?? '20%'}
-          maxSize={layout?.editorArea?.maxSize}
+  const middlePanelIds = [
+    ...(showPrimarySideBar ? ['primary-sidebar'] : []),
+    'center-column',
+    ...(showSecondarySideBar ? ['secondary-sidebar'] : []),
+  ];
+
+  const renderCenterContent = () => {
+    if (isBottomMaximized && !isFullBottom) {
+      return <div className={styles.centerColumn}>{bottomCard}</div>;
+    }
+
+    if (!isFullBottom && showBottomPanel) {
+      return (
+        <Group
+          id="vs-center-group"
+          orientation="vertical"
+          className={styles.centerColumn}
+          defaultLayout={getValidDefaultLayout(savedLayouts.center, [
+            'editor-area',
+            'bottom-panel',
+          ])}
+          onLayoutChanged={(nextLayout, meta) =>
+            handleBottomLayoutChanged('center', nextLayout, meta)
+          }
         >
-          {editorCard}
-        </Panel>
+          <Panel
+            id="editor-area"
+            defaultSize={editorDefault}
+            minSize={layout?.editorArea?.minSize ?? '20%'}
+            maxSize={layout?.editorArea?.maxSize}
+          >
+            {editorCard}
+          </Panel>
 
-        {bottomHandle}
-        {bottomPanelNode}
-      </Group>
-    ) : (
-      <div className={styles.centerColumn}>{editorCard}</div>
-    );
+          {bottomHandle}
+          {bottomPanelNode}
+        </Group>
+      );
+    }
 
-  const leftPanel = effectivePrimaryVisible ? (
+    return <div className={styles.centerColumn}>{editorCard}</div>;
+  };
+
+  const leftPanel = showPrimarySideBar ? (
     <Panel
       id="primary-sidebar"
       panelRef={primaryRef}
       collapsible={collapsible}
-      collapsedSize={effectiveActivityVisible ? 50 : 0}
+      collapsedSize={showActivityBar ? 50 : 0}
       defaultSize={primaryDefault}
       minSize={layout?.primarySideBar?.minSize ?? '12%'}
       maxSize={layout?.primarySideBar?.maxSize ?? '45%'}
@@ -242,7 +355,7 @@ export function WorkbenchShell({
       }}
     >
       <PaneCard variant="surface" className={styles.panelFill}>
-        {effectiveActivityVisible && (
+        {showActivityBar && (
           <nav
             className={
               isPrimaryCollapsed ? styles.activityBarSolo : styles.activityBar
@@ -280,48 +393,25 @@ export function WorkbenchShell({
     </Panel>
   ) : null;
 
+  const centerContent = renderCenterContent();
+
   const upperRow = (
     <div className={styles.middleRowWrapper}>
-      {effectiveActivityVisible && !effectivePrimaryVisible && (
-        <PaneCard variant="surface" className={styles.activityRailCard}>
-          <nav className={styles.activityBarSolo} aria-label="Activity bar">
-            {activityBar}
-          </nav>
-        </PaneCard>
-      )}
+      {!showPrimarySideBar && standaloneActivityRail}
 
-      {isSecondaryMaximized ? (
-        <div className={styles.middleRow}>{secondaryCard}</div>
-      ) : hasHorizontalSides ? (
+      {hasHorizontalSides ? (
         <Group
           id="vs-middle-group"
           orientation="horizontal"
           className={styles.middleRow}
-          onLayoutChanged={() => {
-            if (effectivePrimaryVisible) {
-              const nextPrimary = Boolean(primaryRef.current?.isCollapsed());
-              setIsPrimaryCollapsed((prev) => {
-                if (prev !== nextPrimary) {
-                  onPrimarySideBarCollapseChange?.(nextPrimary);
-                }
-                return nextPrimary;
-              });
-            }
-            if (showSecondarySideBar) {
-              const nextSecondary = Boolean(
-                secondaryRef.current?.isCollapsed()
-              );
-              setIsSecondaryCollapsed((prev) => {
-                if (prev !== nextSecondary) {
-                  onSecondarySideBarCollapseChange?.(nextSecondary);
-                }
-                return nextSecondary;
-              });
-            }
-          }}
+          defaultLayout={getValidDefaultLayout(
+            savedLayouts.middle,
+            middlePanelIds
+          )}
+          onLayoutChanged={handleMiddleLayoutChanged}
         >
           {leftPanel}
-          {effectivePrimaryVisible && (
+          {showPrimarySideBar && (
             <ResizeHandle
               orientation="vertical"
               hideGrip={isPrimaryCollapsed}
@@ -355,45 +445,78 @@ export function WorkbenchShell({
     </div>
   );
 
-  const mainContent =
-    isFullBottom && isBottomMaximized ? (
-      <div className={styles.middleRowWrapper}>
-        <div className={styles.middleRow}>{bottomCard}</div>
-      </div>
-    ) : isFullBottom && showBottomPanel ? (
-      <Group
-        id="vs-outer-vertical-group"
-        orientation="vertical"
-        className={styles.middleRow}
-        onLayoutChanged={handleBottomLayoutChanged}
-      >
-        <Panel
-          id="upper-workbench-row"
-          defaultSize={editorDefault}
-          minSize={layout?.editorArea?.minSize ?? '20%'}
-        >
-          {upperRow}
-        </Panel>
+  const renderMainContent = () => {
+    if (isEditorMaximized) {
+      return (
+        <div className={styles.middleRowWrapper}>
+          {standaloneActivityRail}
+          <div className={styles.middleRow}>{editorCard}</div>
+        </div>
+      );
+    }
 
-        {bottomHandle}
+    if (isSecondaryMaximized) {
+      return (
+        <div className={styles.middleRowWrapper}>
+          {standaloneActivityRail}
+          <div className={styles.middleRow}>{secondaryCard}</div>
+        </div>
+      );
+    }
 
-        <Panel
-          id="bottom-panel"
-          panelRef={bottomRef}
-          collapsible={collapsible}
-          defaultSize={bottomDefault}
-          minSize={layout?.bottomPanel?.minSize ?? '10%'}
-          maxSize={layout?.bottomPanel?.maxSize}
-          onResize={() => {
-            setIsBottomCollapsed(Boolean(bottomRef.current?.isCollapsed()));
-          }}
+    if (isFullBottom && isBottomMaximized) {
+      return (
+        <div className={styles.middleRowWrapper}>
+          <div className={styles.middleRow}>{bottomCard}</div>
+        </div>
+      );
+    }
+
+    if (isFullBottom && showBottomPanel) {
+      return (
+        <Group
+          id="vs-outer-vertical-group"
+          orientation="vertical"
+          className={styles.middleRow}
+          defaultLayout={getValidDefaultLayout(savedLayouts.outer, [
+            'upper-workbench-row',
+            'bottom-panel',
+          ])}
+          onLayoutChanged={(nextLayout, meta) =>
+            handleBottomLayoutChanged('outer', nextLayout, meta)
+          }
         >
-          <div className={styles.fullBottomWrap}>{bottomCard}</div>
-        </Panel>
-      </Group>
-    ) : (
-      upperRow
-    );
+          <Panel
+            id="upper-workbench-row"
+            defaultSize={editorDefault}
+            minSize={layout?.editorArea?.minSize ?? '20%'}
+          >
+            {upperRow}
+          </Panel>
+
+          {bottomHandle}
+
+          <Panel
+            id="bottom-panel"
+            panelRef={bottomRef}
+            collapsible={collapsible}
+            defaultSize={bottomDefault}
+            minSize={layout?.bottomPanel?.minSize ?? '10%'}
+            maxSize={layout?.bottomPanel?.maxSize}
+            onResize={() => {
+              setIsBottomCollapsed(Boolean(bottomRef.current?.isCollapsed()));
+            }}
+          >
+            <div className={styles.fullBottomWrap}>{bottomCard}</div>
+          </Panel>
+        </Group>
+      );
+    }
+
+    return upperRow;
+  };
+
+  const mainContent = renderMainContent();
 
   return (
     <div className={rootClassName}>
