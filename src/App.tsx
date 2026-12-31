@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import {
   Columns2,
   FilePlus,
@@ -26,6 +26,7 @@ import {
   WorkbenchShell,
   type WorkbenchMaximizedPane,
 } from './components/WorkbenchShell';
+import { useWorkbenchTheme } from './hooks';
 
 const sampleMenuItems: MenuEntry[] = [
   { kind: 'heading', id: 'grp-1', label: 'Actions' },
@@ -115,10 +116,48 @@ export function App() {
   const [activeBottomTab, setActiveBottomTab] = useState('bm-1');
   const [activeRightTab, setActiveRightTab] = useState('rt-1');
   const [showOnStartup, setShowOnStartup] = useState(true);
+  const { mode: themeMode, setMode: setThemeMode } = useWorkbenchTheme({
+    defaultMode: 'system',
+    storageKey: 'workbench-ui-theme',
+  });
+  const settingsAnchorRef = useRef<HTMLDivElement>(null);
+  const [settingsMenuPoint, setSettingsMenuPoint] = useState<{
+    x: number;
+    y: number;
+  } | null>(null);
   const [contextPoint, setContextPoint] = useState<{
     x: number;
     y: number;
   } | null>(null);
+
+  const settingsMenuItems: MenuEntry[] = [
+    { kind: 'heading', id: 'theme-heading', label: 'Theme' },
+    {
+      id: 'theme-dark',
+      label: 'Dark',
+      checked: themeMode === 'dark',
+      onSelect: () => setThemeMode('dark'),
+    },
+    {
+      id: 'theme-light',
+      label: 'Light',
+      checked: themeMode === 'light',
+      onSelect: () => setThemeMode('light'),
+    },
+    {
+      id: 'theme-system',
+      label: 'System',
+      checked: themeMode === 'system',
+      onSelect: () => setThemeMode('system'),
+    },
+  ];
+
+  const handleOpenSettingsMenu = () => {
+    const rect = settingsAnchorRef.current?.getBoundingClientRect();
+    setSettingsMenuPoint(
+      rect ? { x: rect.right + 4, y: rect.bottom } : { x: 52, y: 0 }
+    );
+  };
 
   const activeView =
     activityViews.find((view) => view.id === activeRail) ?? activityViews[0];
@@ -286,9 +325,20 @@ export function App() {
                 label="Account"
                 icon={<UserCircle size={22} strokeWidth={1.5} />}
               />
-              <ActivityBarItem
-                label="Settings"
-                icon={<Settings size={22} strokeWidth={1.5} />}
+              <div ref={settingsAnchorRef}>
+                <ActivityBarItem
+                  label="Settings"
+                  active={settingsMenuPoint !== null}
+                  icon={<Settings size={22} strokeWidth={1.5} />}
+                  onClick={handleOpenSettingsMenu}
+                />
+              </div>
+              <ContextMenu
+                isOpen={settingsMenuPoint !== null}
+                anchorPoint={settingsMenuPoint}
+                ariaLabel="Settings menu"
+                items={settingsMenuItems}
+                onClose={() => setSettingsMenuPoint(null)}
               />
             </>
           }

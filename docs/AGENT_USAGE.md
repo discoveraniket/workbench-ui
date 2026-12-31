@@ -82,6 +82,34 @@ const items: MenuEntry[] = [
 - Dimensions: `--vs-titlebar-height`, `--vs-pane-header-height`, `--vs-tabbar-height`, `--vs-statusbar-height`, `--vs-activitybar-width`
 - Typography: `--vs-fg-primary`, `--vs-fg-active`, `--vs-fg-muted`, `--vs-font-ui`, `--vs-font-size-ui`
 
+### Switching Themes (`data-theme` & Optional `useWorkbenchTheme`)
+
+The CSS contract uses `data-theme="dark" | "light"` on `:root` (`document.documentElement`) with matching `color-scheme` values. No React provider is required—consuming apps may toggle `document.documentElement.dataset.theme` directly, or adopt the optional helpers:
+
+```tsx
+import { useWorkbenchTheme } from '@discoveraniket/workbench-ui';
+
+const { mode, resolvedTheme, setMode, toggleTheme } = useWorkbenchTheme({
+  defaultMode: 'system', // 'dark' | 'light' | 'system' (default: 'system')
+  storageKey: 'my-app-theme', // opt-in localStorage key (default: null)
+});
+```
+
+Lower-level helpers `resolveTheme(mode)` and `applyWorkbenchTheme(theme, target?)` are also exported. To avoid a flash of the wrong theme before hydration, consuming apps can add a tiny inline script in `index.html`:
+
+```html
+<script>
+  const m = localStorage.getItem('my-app-theme') || 'system';
+  const t =
+    m === 'system'
+      ? matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light'
+      : m;
+  document.documentElement.dataset.theme = t;
+</script>
+```
+
 ## 6. Critical Gotchas
 
 - **Drag-to-collapse sync:** Wire `onPrimarySideBarCollapseChange`, `onBottomPanelCollapseChange`, and `onSecondarySideBarCollapseChange` to set your matching `show*` state to `false` when `collapsed` is `true` so collapsed panes unmount cleanly with no leftover drag handle and top-right toggles restore them.

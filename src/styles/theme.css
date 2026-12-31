@@ -1,5 +1,6 @@
 /* VS Code Dark Modern theme tokens */
-:root {
+:root,
+:root[data-theme='dark'] {
   color-scheme: dark;
 
   /* Core surfaces */

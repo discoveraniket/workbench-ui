@@ -36,6 +36,7 @@ Only standard project entry, configuration, and top-level documentation files be
 - `src/main.tsx` / `src/App.tsx` — minimal Vite dev playground preview.
 - `src/styles/theme.css` — **single source of truth** for CSS custom properties (design tokens).
 - `src/styles/global.css` — minimal box-sizing/reset and viewport base styles.
+- `src/hooks/` — optional reusable React hooks (e.g. `useWorkbenchTheme`) with colocated unit tests.
 - `src/utils/` — pure, DOM-free helper utilities with colocated unit tests.
 - `src/test/setup.ts` — Vitest DOM setup and browser API stubs.
 - `src/components/<PascalCase>/` — one directory per reusable component:

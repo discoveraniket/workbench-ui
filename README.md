@@ -83,6 +83,8 @@ export function MyApp() {
 
 ## Theming
 
+Switch themes by setting `data-theme="dark"` or `data-theme="light"` on `document.documentElement` (no provider required). Consuming apps can manage that directly or opt in to the exported `useWorkbenchTheme` hook (plus `resolveTheme` and `applyWorkbenchTheme` helpers).
+
 Override any `--vs-*` custom property **after** importing `@discoveraniket/workbench-ui/theme.css`:
 
 ```css

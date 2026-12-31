@@ -135,4 +135,18 @@ describe('App maximize controls', () => {
     expect(screen.queryByLabelText('Editor area')).not.toBeInTheDocument();
     expect(screen.getByLabelText('Bottom panel')).toBeInTheDocument();
   });
+
+  it('switches data-theme from the Settings context menu', () => {
+    window.localStorage?.clear();
+    delete document.documentElement.dataset.theme;
+    render(<App />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('menuitemcheckbox', { name: 'Light' }));
+    expect(document.documentElement.dataset.theme).toBe('light');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('menuitemcheckbox', { name: 'Dark' }));
+    expect(document.documentElement.dataset.theme).toBe('dark');
+  });
 });

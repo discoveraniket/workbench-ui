@@ -81,6 +81,14 @@ export type {
   WorkbenchShellProps,
 } from './components/WorkbenchShell';
 
+export { applyWorkbenchTheme, resolveTheme, useWorkbenchTheme } from './hooks';
+export type {
+  ResolvedTheme,
+  ThemeMode,
+  UseWorkbenchThemeOptions,
+  UseWorkbenchThemeResult,
+} from './hooks';
+
 export type {
   FloatingPlacement,
   FloatingPoint,
