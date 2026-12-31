@@ -42,6 +42,7 @@ Foundational guidelines for AI coding agents working in this repository. These r
   - Fast loop: `npm run check:fast` (`typecheck` + `eslint` + `vitest --reporter=dot`)
   - Full gate (before finishing): `npm run check` (includes `format:check`, `knip`, `check:contracts`, and `build`)
 - **Read docs on demand only:**
+
   | Task                                   | Read                                             |
   | -------------------------------------- | ------------------------------------------------ |
   | Adding/moving files or root config     | [docs/REPO_STRUCTURE.md](docs/REPO_STRUCTURE.md) |
