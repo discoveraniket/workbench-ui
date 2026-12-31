@@ -8,6 +8,7 @@ Only standard project entry, configuration, and top-level documentation files be
 
 - `AGENTS.md` — concise rules, commands, and critical library/API notes for AI agents
 - `CHANGELOG.md` — SemVer release notes (Keep a Changelog format)
+- `LICENSE` — MIT license text
 - `llms.txt` — concise AI-friendly documentation and API index
 - `README.md` — project overview, quick start, scripts, and links to docs
 - `index.html` — Vite playground entry HTML
