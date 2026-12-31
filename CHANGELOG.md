@@ -7,27 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-31
+
 ### Added
 
+- `useWorkbenchState` hook (opt-in `storageKey` that never persists `maximizedPane`, and opt-in `enableShortcuts` for `Ctrl/Cmd+B`, `Ctrl/Cmd+J`, and `Ctrl/Cmd+Alt+B`) plus pure state helpers (`createInitialWorkbenchState`, `isPrimarySideBarVisible`, `workbenchStateReducer`) implementing VS Code-standard Activity Bar active-icon toggling, occluded-pane maximize exit, close-clears-maximize, and drag-to-collapse sync.
+- `ActivityBar` keyboard navigation (`ArrowDown`, `ArrowUp` wrap-around, `Home`, `End`) across enabled rail buttons.
 - `useWorkbenchTheme` hook plus SSR-safe `resolveTheme` and `applyWorkbenchTheme` helpers (and `ThemeMode`, `ResolvedTheme`, `UseWorkbenchThemeOptions`, `UseWorkbenchThemeResult` types) for optional `dark` / `light` / `system` theme management.
 - `WorkbenchShell` editor area maximize support (`maximizedPane="editorArea"`) and layout ratio preservation across maximize/restore (`defaultLayout` / `onLayoutChanged`).
 - Repository quality and agent-experience tooling: `knip`, `scripts/check-repo-contracts.mjs` (`npm run check:contracts`), `npm run check:fast`, `llms.txt`, ESLint guardrails blocking legacy `react-resizable-panels` v2 imports, and `.github/workflows/ci.yml`.
+- MIT `LICENSE` and `package.json` metadata (`"license": "MIT"`, `"sideEffects": ["*.css"]`, `"engines": { "node": ">=20.11" }`).
 - Published `CHANGELOG.md`, `llms.txt`, and `docs/AGENT_USAGE.md` in the npm package tarball (`package.json` `"files"`).
 
 ### Changed
 
+- Enabled `rollupTypes: true` in `vite-plugin-dts` to bundle public declarations into a single `dist/index.d.ts` (reducing the npm tarball to 11 files with no internal `.d.ts` leaks).
 - Streamlined `AGENTS.md` with task-based doc routing and inner-loop commands, slimmed `README.md` to link to `docs/AGENT_USAGE.md` as the single canonical API reference, and aligned `docs/PROJECT_BRIEF.md` and `docs/RELEASING.md`.
-- Decomposed `WorkbenchShell` internal types/layout helpers and extracted dev playground fixtures/styles into `src/playground/`.
+- Decomposed `WorkbenchShell` internal types, layout helpers, and `useWorkbenchLayout` hook; extracted dev playground fixtures, styles, and demo content into `src/playground/` (and removed duplicate `src/playground/shellState.ts`).
 
 ### Fixed
 
 - Excluded `src/**/*.test.ts`, `src/App.tsx`, `src/main.tsx`, and `src/playground/**` from `vite-plugin-dts` so test and playground declarations no longer ship in `dist/`.
+- Installed a shared in-memory `localStorage` stub in `src/test/setup.ts` to eliminate the Node 26 `ExperimentalWarning: localStorage` message in tests.
+- Replaced dangling `{@link MenuPanel}` and `{@link computeFloatingPosition}` JSDoc links with plain backticks.
 - Fixed dev playground `<title>` in `index.html`.
 
 ### Removed
 
 - **Breaking:** Removed unused `--vs-shadow-menu` CSS token from `src/styles/theme.css`.
   - **Migration:** Replace any `var(--vs-shadow-menu)` references or overrides in consuming apps with `var(--vs-shadow-popover)` (already used by `MenuPanel`).
+- Removed redundant `--vs-bg-backdrop: #000000;` override from `:root[data-theme='light']` in `src/styles/theme.css` (inherited from `:root`).
 
 ## [0.4.0] - 2026-12-27
 
