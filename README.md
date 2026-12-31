@@ -34,6 +34,7 @@ All public components, hooks, and types are exported from `@discoveraniket/workb
 - **Actions & menus:** `ActionButton`, `OverflowMenu`, `ContextMenu`, `MenuEntry` types
 - **Empty & start surfaces:** `EditorWatermark`, `WelcomePage`
 - **Theming helpers:** `useWorkbenchTheme`, `resolveTheme`, `applyWorkbenchTheme` (and `ThemeMode` / `ResolvedTheme` types)
+- **Shell state helpers:** `useWorkbenchState`, `workbenchStateReducer`, `createInitialWorkbenchState`, `isPrimarySideBarVisible`
 - **Positioning types:** `FloatingPlacement`, `FloatingPoint`
 
 Design tokens (`--vs-*`, dark and light themes) live in `src/styles/theme.css` (`dist/theme.css` when consumed as a package).

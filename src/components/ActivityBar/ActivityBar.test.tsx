@@ -34,4 +34,39 @@ describe('ActivityBar', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Notifications' }));
     expect(onClick).toHaveBeenCalledTimes(1);
   });
+
+  it('moves focus with ArrowDown, ArrowUp, Home, and End skipping disabled buttons', () => {
+    render(
+      <ActivityBar
+        top={
+          <>
+            <ActivityBarItem label="First" icon={<span>1</span>} />
+            <ActivityBarItem label="Disabled" icon={<span>2</span>} disabled />
+            <ActivityBarItem label="Second" icon={<span>3</span>} />
+          </>
+        }
+        bottom={<ActivityBarItem label="Last" icon={<span>4</span>} />}
+      />
+    );
+
+    const first = screen.getByRole('button', { name: 'First' });
+    const second = screen.getByRole('button', { name: 'Second' });
+    const last = screen.getByRole('button', { name: 'Last' });
+
+    first.focus();
+    fireEvent.keyDown(first, { key: 'ArrowDown' });
+    expect(second).toHaveFocus();
+
+    fireEvent.keyDown(second, { key: 'End' });
+    expect(last).toHaveFocus();
+
+    fireEvent.keyDown(last, { key: 'ArrowDown' });
+    expect(first).toHaveFocus();
+
+    fireEvent.keyDown(first, { key: 'ArrowUp' });
+    expect(last).toHaveFocus();
+
+    fireEvent.keyDown(last, { key: 'Home' });
+    expect(first).toHaveFocus();
+  });
 });

@@ -81,13 +81,31 @@ export type {
   WorkbenchShellProps,
 } from './components/WorkbenchShell';
 
-export { applyWorkbenchTheme, resolveTheme, useWorkbenchTheme } from './hooks';
+export {
+  applyWorkbenchTheme,
+  resolveTheme,
+  useWorkbenchState,
+  useWorkbenchTheme,
+} from './hooks';
 export type {
   ResolvedTheme,
   ThemeMode,
+  UseWorkbenchStateOptions,
+  UseWorkbenchStateResult,
   UseWorkbenchThemeOptions,
   UseWorkbenchThemeResult,
 } from './hooks';
+
+export {
+  createInitialWorkbenchState,
+  isPrimarySideBarVisible,
+  workbenchStateReducer,
+} from './utils/workbenchState';
+export type {
+  WorkbenchRegion,
+  WorkbenchState,
+  WorkbenchStateAction,
+} from './utils/workbenchState';
 
 export type {
   FloatingPlacement,

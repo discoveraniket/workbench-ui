@@ -118,3 +118,21 @@ Lower-level helpers `resolveTheme(mode)` and `applyWorkbenchTheme(theme, target?
 - **Controlled `maximizedPane` state:** `WorkbenchShell` preserves pane ratios across maximize/restore via `defaultLayout`/`onLayoutChanged`, while the consuming app owns clearing `maximizedPane` when closing a maximized pane or toggling a hidden pane back into view. Maximizing `editorArea` or `secondarySideBar` (in both `'center'` and `'full'` modes) keeps the `activityBar` visible.
 - **`react-resizable-panels` v4:** If composing custom layouts with `ResizeHandle`, use `Group`, `Panel`, `Separator`, and `orientation` (not v2's `PanelGroup` / `PanelResizeHandle` / `direction`).
 - **Keep domain logic outside the shell:** Product-specific modals, menus, shortcuts, icons, and labels belong in the consuming app—not in `@discoveraniket/workbench-ui`.
+
+## 7. Optional Shell State Hook (`useWorkbenchState`)
+
+To avoid re-implementing VS Code's toggle, active-view, maximize, and collapse rules in every app, opt in to `useWorkbenchState` (pure helpers `createInitialWorkbenchState`, `isPrimarySideBarVisible`, and `workbenchStateReducer` are also exported):
+
+```tsx
+import { useWorkbenchState } from '@discoveraniket/workbench-ui';
+
+const shell = useWorkbenchState({
+  activeViewId: 'files',
+  bottomPanelPosition: 'center',
+  storageKey: null, // opt-in localStorage key (never persists maximizedPane)
+  enableShortcuts: false, // opt-in Ctrl/Cmd+B, Ctrl/Cmd+J, Ctrl/Cmd+Alt+B
+});
+```
+
+- Pass `active={shell.isPrimarySideBarVisible && shell.activeViewId === view.id}` on each `ActivityBarItem` and `onClick={() => shell.selectActivityView(view.id)}` so clicking the active visible icon collapses the primary side bar and clears its active highlight.
+- Wire `shell.setCollapseState('primary' | 'bottom' | 'secondary', collapsed)` to `WorkbenchShell`'s `on*CollapseChange` callbacks, and `shell.closeRegion(...)` to pane close buttons so `maximizedPane` clears atomically.

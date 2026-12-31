@@ -1,3 +1,8 @@
+export { useWorkbenchState } from './useWorkbenchState';
+export type {
+  UseWorkbenchStateOptions,
+  UseWorkbenchStateResult,
+} from './useWorkbenchState';
 export {
   applyWorkbenchTheme,
   resolveTheme,

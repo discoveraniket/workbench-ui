@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useRef, type KeyboardEvent, type ReactNode } from 'react';
 import styles from './ActivityBar.module.css';
 
 /** Props for {@link ActivityBar}. */
@@ -13,12 +13,50 @@ export interface ActivityBarProps {
 
 /**
  * Vertical icon rail container split into top and bottom groups.
+ * Supports `ArrowDown`, `ArrowUp`, `Home`, and `End` focus navigation across enabled buttons.
  */
 export function ActivityBar({ top, bottom, className }: ActivityBarProps) {
+  const railRef = useRef<HTMLDivElement>(null);
   const classes = [styles.rail, className].filter(Boolean).join(' ');
 
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const key = event.key;
+    if (
+      key !== 'ArrowDown' &&
+      key !== 'ArrowUp' &&
+      key !== 'Home' &&
+      key !== 'End'
+    ) {
+      return;
+    }
+
+    const rail = railRef.current;
+    if (!rail) return;
+    const buttons = Array.from(
+      rail.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')
+    );
+    const currentIndex = buttons.indexOf(
+      document.activeElement as HTMLButtonElement
+    );
+    if (currentIndex === -1 || buttons.length === 0) return;
+
+    let nextIndex = currentIndex;
+    if (key === 'ArrowDown') {
+      nextIndex = (currentIndex + 1) % buttons.length;
+    } else if (key === 'ArrowUp') {
+      nextIndex = (currentIndex - 1 + buttons.length) % buttons.length;
+    } else if (key === 'Home') {
+      nextIndex = 0;
+    } else {
+      nextIndex = buttons.length - 1;
+    }
+
+    event.preventDefault();
+    buttons[nextIndex].focus();
+  };
+
   return (
-    <div className={classes}>
+    <div ref={railRef} className={classes} onKeyDown={handleKeyDown}>
       <div className={styles.group}>{top}</div>
       {bottom && <div className={styles.group}>{bottom}</div>}
     </div>

@@ -149,4 +149,46 @@ describe('App maximize controls', () => {
     fireEvent.click(screen.getByRole('menuitemcheckbox', { name: 'Dark' }));
     expect(document.documentElement.dataset.theme).toBe('dark');
   });
+
+  it('toggles primary side bar when clicking the active activity bar icon', () => {
+    render(<App />);
+
+    expect(screen.getByRole('button', { name: 'ico1' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    expect(screen.getByLabelText('Primary side bar')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'ico1' }));
+    expect(screen.queryByLabelText('Primary side bar')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'ico1' })).not.toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'ico1' }));
+    expect(screen.getByLabelText('Primary side bar')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'ico1' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'ico1' }));
+    fireEvent.click(screen.getByRole('button', { name: 'ico2' }));
+    expect(screen.getByLabelText('Primary side bar')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'ico2' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+  });
+
+  it('toggles primary side bar with Ctrl+B shortcut', () => {
+    render(<App />);
+
+    expect(screen.getByLabelText('Primary side bar')).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: 'b', ctrlKey: true });
+    expect(screen.queryByLabelText('Primary side bar')).not.toBeInTheDocument();
+    fireEvent.keyDown(window, { key: 'b', ctrlKey: true });
+    expect(screen.getByLabelText('Primary side bar')).toBeInTheDocument();
+  });
 });

@@ -9,11 +9,8 @@ import { PaneHeader } from './components/PaneHeader';
 import { StatusBar, StatusBarItem } from './components/StatusBar';
 import { TabBar, type TabBarItem } from './components/TabBar';
 import { TitleBarControls } from './components/TitleBarControls';
-import {
-  WorkbenchShell,
-  type WorkbenchMaximizedPane,
-} from './components/WorkbenchShell';
-import { useWorkbenchTheme } from './hooks';
+import { WorkbenchShell } from './components/WorkbenchShell';
+import { useWorkbenchState, useWorkbenchTheme } from './hooks';
 import {
   EditorEmptyWatermark,
   PanelLabel,
@@ -26,19 +23,25 @@ import {
   rightTabs,
   sampleMenuItems,
 } from './playground/fixtures';
-import {
-  getNextRegionState,
-  type PlaygroundRegion,
-} from './playground/shellState';
 import { iconTextStyle, panelColumnStyle } from './playground/styles';
 
 export function App() {
-  const [showPrimarySideBar, setShowPrimarySideBar] = useState(true);
-  const [showBottomPanel, setShowBottomPanel] = useState(true);
-  const [showSecondarySideBar, setShowSecondarySideBar] = useState(true);
-  const [maximizedPane, setMaximizedPane] =
-    useState<WorkbenchMaximizedPane>(null);
-  const [activeRail, setActiveRail] = useState(activityViews[0].id);
+  const {
+    activeViewId,
+    showPrimarySideBar,
+    showBottomPanel,
+    showSecondarySideBar,
+    maximizedPane,
+    isPrimarySideBarVisible,
+    selectActivityView,
+    toggleRegion,
+    closeRegion,
+    toggleMaximize,
+    setCollapseState,
+  } = useWorkbenchState({
+    activeViewId: activityViews[0].id,
+    enableShortcuts: true,
+  });
   const [editorTabs, setEditorTabs] = useState<TabBarItem[]>(initialEditorTabs);
   const [activeEditorTab, setActiveEditorTab] = useState('welcome');
   const [activeBottomTab, setActiveBottomTab] = useState('bm-1');
@@ -88,53 +91,19 @@ export function App() {
   };
 
   const activeView =
-    activityViews.find((view) => view.id === activeRail) ?? activityViews[0];
-
-  const toggleMaximize = (pane: Exclude<WorkbenchMaximizedPane, null>) => {
-    setMaximizedPane((prev) => (prev === pane ? null : pane));
-  };
-
-  const toggleRegion = (region: PlaygroundRegion) => {
-    const next = getNextRegionState(
-      {
-        showPrimarySideBar,
-        showBottomPanel,
-        showSecondarySideBar,
-        maximizedPane,
-      },
-      region
-    );
-    setShowPrimarySideBar(next.showPrimarySideBar);
-    setShowBottomPanel(next.showBottomPanel);
-    setShowSecondarySideBar(next.showSecondarySideBar);
-    setMaximizedPane(next.maximizedPane);
-  };
-
-  const closeBottomPanel = () => {
-    setShowBottomPanel(false);
-    setMaximizedPane((prev) => (prev === 'bottomPanel' ? null : prev));
-  };
-
-  const closeSecondarySideBar = () => {
-    setShowSecondarySideBar(false);
-    setMaximizedPane((prev) => (prev === 'secondarySideBar' ? null : prev));
-  };
+    activityViews.find((view) => view.id === activeViewId) ?? activityViews[0];
 
   const handleCloseEditorTab = (tabId: string) => {
-    setEditorTabs((prev) => {
-      const idx = prev.findIndex((t) => t.id === tabId);
-      const next = prev.filter((t) => t.id !== tabId);
-      if (tabId === activeEditorTab) {
-        const fallback = next[Math.min(idx, next.length - 1)];
-        setActiveEditorTab(fallback?.id ?? '');
-      }
-      if (next.length === 0) {
-        setMaximizedPane((current) =>
-          current === 'editorArea' ? null : current
-        );
-      }
-      return next;
-    });
+    const idx = editorTabs.findIndex((t) => t.id === tabId);
+    const next = editorTabs.filter((t) => t.id !== tabId);
+    setEditorTabs(next);
+    if (tabId === activeEditorTab) {
+      const fallback = next[Math.min(idx, next.length - 1)];
+      setActiveEditorTab(fallback?.id ?? '');
+    }
+    if (next.length === 0 && maximizedPane === 'editorArea') {
+      toggleMaximize(null);
+    }
   };
 
   const handleOpenWelcome = () => {
@@ -152,15 +121,15 @@ export function App() {
       showBottomPanel={showBottomPanel}
       showSecondarySideBar={showSecondarySideBar}
       maximizedPane={maximizedPane}
-      onPrimarySideBarCollapseChange={(collapsed) => {
-        if (collapsed) setShowPrimarySideBar(false);
-      }}
-      onBottomPanelCollapseChange={(collapsed) => {
-        if (collapsed) closeBottomPanel();
-      }}
-      onSecondarySideBarCollapseChange={(collapsed) => {
-        if (collapsed) closeSecondarySideBar();
-      }}
+      onPrimarySideBarCollapseChange={(collapsed) =>
+        setCollapseState('primary', collapsed)
+      }
+      onBottomPanelCollapseChange={(collapsed) =>
+        setCollapseState('bottom', collapsed)
+      }
+      onSecondarySideBarCollapseChange={(collapsed) =>
+        setCollapseState('secondary', collapsed)
+      }
       titleBar={
         <div
           style={{
@@ -214,8 +183,8 @@ export function App() {
               label={view.label}
               icon={<span style={iconTextStyle}>{view.label}</span>}
               badge={view.badge}
-              active={activeRail === view.id}
-              onClick={() => setActiveRail(view.id)}
+              active={isPrimarySideBarVisible && activeViewId === view.id}
+              onClick={() => selectActivityView(view.id)}
             />
           ))}
           bottom={
@@ -329,7 +298,7 @@ export function App() {
             menuItems={sampleMenuItems}
             isMaximized={maximizedPane === 'bottomPanel'}
             onToggleMaximize={() => toggleMaximize('bottomPanel')}
-            onClose={closeBottomPanel}
+            onClose={() => closeRegion('bottom')}
           />
           <PanelLabel text="Bottom Panel" />
         </div>
@@ -348,7 +317,7 @@ export function App() {
             menuItems={sampleMenuItems}
             isMaximized={maximizedPane === 'secondarySideBar'}
             onToggleMaximize={() => toggleMaximize('secondarySideBar')}
-            onClose={closeSecondarySideBar}
+            onClose={() => closeRegion('secondary')}
           />
           <PanelLabel text="Secondary Side Bar" />
         </div>
