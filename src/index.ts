@@ -22,6 +22,9 @@ export type {
   EditorWatermarkProps,
 } from './components/EditorWatermark';
 
+export { FloatingSurface } from './components/FloatingSurface';
+export type { FloatingSurfaceProps } from './components/FloatingSurface';
+
 export type {
   MenuActionItem,
   MenuEntry,
@@ -107,7 +110,11 @@ export type {
   WorkbenchStateAction,
 } from './utils/workbenchState';
 
+export { computeFloatingPosition } from './utils/floatingPosition';
 export type {
+  ComputedFloatingPosition,
+  ComputeFloatingPositionParams,
   FloatingPlacement,
   FloatingPoint,
+  FloatingRect,
 } from './utils/floatingPosition';

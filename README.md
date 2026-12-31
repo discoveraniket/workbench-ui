@@ -31,11 +31,11 @@ All public components, hooks, and types are exported from `@discoveraniket/workb
 
 - **Layout primitives:** `WorkbenchShell`, `PaneCard`, `ResizeHandle`
 - **Chrome & navigation:** `ActivityBar` / `ActivityBarItem`, `TabBar`, `PaneHeader`, `PaneControls`, `TitleBarControls`, `StatusBar` / `StatusBarItem`, `CollapsibleSection`
-- **Actions & menus:** `ActionButton`, `OverflowMenu`, `ContextMenu`, `MenuEntry` types
+- **Actions & menus:** `ActionButton` (forwards `ref`), `FloatingSurface`, `OverflowMenu`, `ContextMenu`, `MenuEntry` types
 - **Empty & start surfaces:** `EditorWatermark`, `WelcomePage`
 - **Theming helpers:** `useWorkbenchTheme`, `resolveTheme`, `applyWorkbenchTheme` (and `ThemeMode` / `ResolvedTheme` types)
 - **Shell state helpers:** `useWorkbenchState`, `workbenchStateReducer`, `createInitialWorkbenchState`, `isPrimarySideBarVisible`
-- **Positioning types:** `FloatingPlacement`, `FloatingPoint`
+- **Positioning helpers:** `computeFloatingPosition` (and `ComputeFloatingPositionParams`, `ComputedFloatingPosition`, `FloatingPlacement`, `FloatingPoint`, `FloatingRect` types)
 
 Design tokens (`--vs-*`, dark and light themes) live in `src/styles/theme.css` (`dist/theme.css` when consumed as a package).
 
@@ -47,7 +47,7 @@ Install from public npm (or pin a GitHub release tag as a stepping stone):
 # Public npm (recommended)
 npm install @discoveraniket/workbench-ui
 
-# Stepping stone via GitHub tag (replace <version> with the target release, e.g. 0.4.0)
+# Stepping stone via GitHub tag (replace <version> with the target release, e.g. 0.6.0)
 npm install github:discoveraniket/workbench-ui#v<version>
 ```
 

@@ -1,20 +1,11 @@
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type KeyboardEvent as ReactKeyboardEvent,
-  type RefObject,
-} from 'react';
-import { createPortal } from 'react-dom';
+import type { KeyboardEvent as ReactKeyboardEvent, RefObject } from 'react';
 import { Check } from 'lucide-react';
-import {
-  computeFloatingPosition,
-  type FloatingPlacement,
-  type FloatingPoint,
-  type FloatingRect,
+import type {
+  FloatingPlacement,
+  FloatingPoint,
+  FloatingRect,
 } from '../../utils/floatingPosition';
+import { FloatingSurface } from '../FloatingSurface';
 import type { MenuActionItem, MenuEntry } from './types';
 import styles from './MenuPanel.module.css';
 
@@ -34,7 +25,8 @@ export interface MenuPanelProps {
 
 /**
  * Shared portal-rendered menu surface backing `OverflowMenu` and `ContextMenu`.
- * Handles viewport clamping/flipping, Escape dismissal, outside click, and arrow-key navigation.
+ * Delegates portal positioning and dismissal to `FloatingSurface` and owns menu
+ * entry rendering and arrow-key navigation.
  */
 export function MenuPanel({
   items,
@@ -49,94 +41,11 @@ export function MenuPanel({
   className,
   onClose,
 }: MenuPanelProps) {
-  const menuRef = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState<{ top: number; left: number }>({
-    top: -9999,
-    left: -9999,
-  });
-
-  const updatePosition = useCallback(() => {
-    const node = menuRef.current;
-    if (!node) return;
-
-    const next = computeFloatingPosition({
-      anchorRect,
-      anchorPoint,
-      placement,
-      offset,
-      menuWidth: node.offsetWidth,
-      menuHeight: node.offsetHeight,
-      viewportWidth: window.innerWidth,
-      viewportHeight: window.innerHeight,
-    });
-    setPosition(next);
-  }, [anchorPoint, anchorRect, offset, placement]);
-
-  useLayoutEffect(() => {
-    updatePosition();
-  }, [updatePosition, items]);
-
-  useEffect(() => {
-    const node = menuRef.current;
-    if (!node || typeof ResizeObserver === 'undefined') return;
-
-    const observer = new ResizeObserver(updatePosition);
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [updatePosition]);
-
-  useEffect(() => {
-    const handleResizeOrScroll = () => updatePosition();
-    window.addEventListener('resize', handleResizeOrScroll);
-    window.addEventListener('scroll', handleResizeOrScroll, true);
-    return () => {
-      window.removeEventListener('resize', handleResizeOrScroll);
-      window.removeEventListener('scroll', handleResizeOrScroll, true);
-    };
-  }, [updatePosition]);
-
-  useEffect(() => {
-    if (!autoFocusFirst) return;
-    const first = menuRef.current?.querySelector<HTMLElement>(
-      '[role="menuitem"]:not([disabled]), [role="menuitemcheckbox"]:not([disabled])'
-    );
-    first?.focus();
-  }, [autoFocusFirst]);
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        onClose();
-        returnFocusRef?.current?.focus();
-      }
-    };
-
-    const handlePointerDown = (event: MouseEvent) => {
-      if (backdrop) return;
-      const target = event.target as Node;
-      if (
-        menuRef.current &&
-        !menuRef.current.contains(target) &&
-        !returnFocusRef?.current?.contains(target)
-      ) {
-        onClose();
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    document.addEventListener('mousedown', handlePointerDown);
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      document.removeEventListener('mousedown', handlePointerDown);
-    };
-  }, [backdrop, onClose, returnFocusRef]);
-
   const handleMenuKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     const focusables = Array.from(
-      menuRef.current?.querySelectorAll<HTMLElement>(
+      event.currentTarget.querySelectorAll<HTMLElement>(
         '[role="menuitem"]:not([disabled]), [role="menuitemcheckbox"]:not([disabled])'
-      ) ?? []
+      )
     );
     if (focusables.length === 0) return;
 
@@ -238,46 +147,35 @@ export function MenuPanel({
 
   const panelClasses = [styles.menu, className].filter(Boolean).join(' ');
 
-  const node = (
-    <>
-      {backdrop && (
-        <div
-          className={styles.backdrop}
-          aria-hidden="true"
-          onMouseDown={(event) => {
-            event.preventDefault();
-            onClose();
-          }}
-          onContextMenu={(event) => {
-            event.preventDefault();
-            onClose();
-          }}
-        />
-      )}
-      <div
-        ref={menuRef}
-        role="menu"
-        aria-label={ariaLabel}
-        className={panelClasses}
-        style={{ top: position.top, left: position.left }}
-        onKeyDown={handleMenuKeyDown}
-      >
-        {items.map((entry) => {
-          if (entry.kind === 'heading') {
-            return (
-              <div key={entry.id} className={styles.heading}>
-                {entry.label}
-              </div>
-            );
-          }
-          if (entry.kind === 'separator') {
-            return <hr key={entry.id} className={styles.separator} />;
-          }
-          return renderActionItem(entry);
-        })}
-      </div>
-    </>
+  return (
+    <FloatingSurface
+      isOpen
+      role="menu"
+      ariaLabel={ariaLabel}
+      anchorRect={anchorRect}
+      anchorPoint={anchorPoint}
+      placement={placement}
+      offset={offset}
+      backdrop={backdrop}
+      autoFocusFirst={autoFocusFirst}
+      returnFocusRef={returnFocusRef}
+      className={panelClasses}
+      onKeyDown={handleMenuKeyDown}
+      onClose={onClose}
+    >
+      {items.map((entry) => {
+        if (entry.kind === 'heading') {
+          return (
+            <div key={entry.id} className={styles.heading}>
+              {entry.label}
+            </div>
+          );
+        }
+        if (entry.kind === 'separator') {
+          return <hr key={entry.id} className={styles.separator} />;
+        }
+        return renderActionItem(entry);
+      })}
+    </FloatingSurface>
   );
-
-  return createPortal(node, document.body);
 }

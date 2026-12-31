@@ -79,7 +79,7 @@ describe('computeFloatingPosition', () => {
     ).toEqual({ top: 100, left: 786 });
   });
 
-  it('clamps cursor-anchored context menus inside viewport margins', () => {
+  it('flips cursor-anchored context menus inside viewport margins', () => {
     expect(
       computeFloatingPosition({
         anchorPoint: { x: 1015, y: 760 },
@@ -91,6 +91,36 @@ describe('computeFloatingPosition', () => {
         viewportWidth: 1024,
         viewportHeight: 768,
       })
-    ).toEqual({ top: 620, left: 836 });
+    ).toEqual({ top: 620, left: 835 });
+  });
+
+  it('flips cursor-anchored bottom-start left across the cursor near the right edge', () => {
+    expect(
+      computeFloatingPosition({
+        anchorPoint: { x: 900, y: 200 },
+        placement: 'bottom-start',
+        offset: 0,
+        margin: 8,
+        menuWidth: 180,
+        menuHeight: 120,
+        viewportWidth: 1024,
+        viewportHeight: 768,
+      })
+    ).toEqual({ top: 200, left: 720 });
+  });
+
+  it('flips cursor-anchored bottom-end right across the cursor near the left edge', () => {
+    expect(
+      computeFloatingPosition({
+        anchorPoint: { x: 100, y: 200 },
+        placement: 'bottom-end',
+        offset: 0,
+        margin: 8,
+        menuWidth: 180,
+        menuHeight: 120,
+        viewportWidth: 1024,
+        viewportHeight: 768,
+      })
+    ).toEqual({ top: 200, left: 100 });
   });
 });

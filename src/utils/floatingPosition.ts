@@ -19,7 +19,7 @@ export interface FloatingRect {
 }
 
 /** Input parameters for `computeFloatingPosition`. */
-export interface ComputeFloatingPositionInput {
+export interface ComputeFloatingPositionParams {
   anchorRect?: FloatingRect | null;
   anchorPoint?: FloatingPoint | null;
   placement?: FloatingPlacement;
@@ -43,8 +43,9 @@ function clamp(value: number, min: number, max: number): number {
 }
 
 /**
- * Pure viewport positioning helper that anchors a floating menu to a DOM rect or cursor point,
- * flips across the axis when overflowing an edge, and clamps inside the viewport margin.
+ * Pure viewport positioning helper that anchors a floating surface to a DOM rect
+ * or cursor point, flips across overflowing edges (including horizontal flip for
+ * cursor-anchored `anchorPoint` menus), and clamps inside the viewport margin.
  */
 export function computeFloatingPosition({
   anchorRect,
@@ -56,7 +57,8 @@ export function computeFloatingPosition({
   menuHeight,
   viewportWidth,
   viewportHeight,
-}: ComputeFloatingPositionInput): ComputedFloatingPosition {
+}: ComputeFloatingPositionParams): ComputedFloatingPosition {
+  const isCursorAnchored = !anchorRect && Boolean(anchorPoint);
   const rect: FloatingRect = anchorRect ?? {
     top: anchorPoint?.y ?? 0,
     left: anchorPoint?.x ?? 0,
@@ -79,6 +81,13 @@ export function computeFloatingPosition({
       ) {
         top = rect.top - offset - menuHeight;
       }
+      if (
+        isCursorAnchored &&
+        left + menuWidth > viewportWidth - margin &&
+        rect.right - menuWidth >= margin
+      ) {
+        left = rect.right - menuWidth;
+      }
       break;
     }
     case 'bottom-end': {
@@ -89,6 +98,13 @@ export function computeFloatingPosition({
         rect.top - offset - menuHeight >= margin
       ) {
         top = rect.top - offset - menuHeight;
+      }
+      if (
+        isCursorAnchored &&
+        left < margin &&
+        rect.left + menuWidth <= viewportWidth - margin
+      ) {
+        left = rect.left;
       }
       break;
     }
@@ -101,6 +117,13 @@ export function computeFloatingPosition({
       ) {
         top = rect.bottom + offset;
       }
+      if (
+        isCursorAnchored &&
+        left + menuWidth > viewportWidth - margin &&
+        rect.right - menuWidth >= margin
+      ) {
+        left = rect.right - menuWidth;
+      }
       break;
     }
     case 'top-end': {
@@ -111,6 +134,13 @@ export function computeFloatingPosition({
         rect.bottom + offset + menuHeight <= viewportHeight - margin
       ) {
         top = rect.bottom + offset;
+      }
+      if (
+        isCursorAnchored &&
+        left < margin &&
+        rect.left + menuWidth <= viewportWidth - margin
+      ) {
+        left = rect.left;
       }
       break;
     }

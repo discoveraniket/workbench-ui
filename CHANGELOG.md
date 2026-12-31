@@ -1,3 +1,5 @@
+<!-- markdownlint-configure-file { "MD024": { "siblings_only": true } } -->
+
 # Changelog
 
 All notable changes to `@discoveraniket/workbench-ui` are documented in this file.
@@ -6,6 +8,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.6.0] - 2026-12-31
+
+### Added
+
+- `FloatingSurface` component extracted from `MenuPanel` for generic portal-rendered overlays (live `anchorRef` / `anchorRect` / `anchorPoint` positioning, `ResizeObserver` + scroll/resize tracking, off-screen initial measure pass, optional transparent `backdrop`, `autoFocusFirst`, `returnFocusRef`, `closeOnEscape`, and `closeOnOutsideClick`).
+- Exported `computeFloatingPosition`, `ComputeFloatingPositionParams`, `ComputedFloatingPosition`, and `FloatingRect` from `src/index.ts`.
+- Forwarded `ref` on `ActionButton` (`React.forwardRef<HTMLButtonElement, ActionButtonProps>`, compatible with React 18 and 19) with `displayName = 'ActionButton'`.
+
+### Fixed
+
+- `computeFloatingPosition`: cursor-anchored (`anchorPoint`) `bottom-start` / `top-start` and `bottom-end` / `top-end` placements now flip horizontally across overflowing viewport edges instead of clamping over the cursor.
+
+### Changed
+
+- Refactored internal `MenuPanel` to render inside `FloatingSurface` (single overlay engine, zero duplicated portal/positioning/dismissal code; `MenuPanel` remains internal).
+- Documented `FloatingSurface`'s transparent `backdrop` default (and using `--vs-bg-backdrop` for dimmed modal scrims), `ActionButton` `ref` forwarding, and `computeFloatingPosition` flip rules in `docs/AGENT_USAGE.md` and `README.md`.
 
 ## [0.5.0] - 2026-12-31
 

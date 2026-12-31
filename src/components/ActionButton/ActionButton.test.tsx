@@ -1,3 +1,4 @@
+import { createRef } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { ActionButton } from './ActionButton';
@@ -43,5 +44,12 @@ describe('ActionButton', () => {
     expect(button).toBeDisabled();
     fireEvent.click(button);
     expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('forwards ref to the underlying button element', () => {
+    const ref = createRef<HTMLButtonElement>();
+    render(<ActionButton ref={ref} label="History" icon={<span>H</span>} />);
+    expect(ref.current).toBeInstanceOf(HTMLButtonElement);
+    expect(ref.current).toBe(screen.getByRole('button', { name: 'History' }));
   });
 });
