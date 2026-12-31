@@ -50,45 +50,10 @@ function installMatchMedia(initialDark: boolean): MockMatchMedia {
   };
 }
 
-function createMemoryStorage(): Storage {
-  const store = new Map<string, string>();
-  return {
-    get length() {
-      return store.size;
-    },
-    clear() {
-      store.clear();
-    },
-    getItem(key: string) {
-      return store.get(key) ?? null;
-    },
-    key(index: number) {
-      return Array.from(store.keys())[index] ?? null;
-    },
-    removeItem(key: string) {
-      store.delete(key);
-    },
-    setItem(key: string, value: string) {
-      store.set(key, String(value));
-    },
-  };
-}
-
 describe('useWorkbenchTheme', () => {
   const originalMatchMedia = window.matchMedia;
-  const originalLocalStorageDescriptor = Object.getOwnPropertyDescriptor(
-    window,
-    'localStorage'
-  );
-  let memoryStorage: Storage;
 
   beforeEach(() => {
-    memoryStorage = createMemoryStorage();
-    Object.defineProperty(window, 'localStorage', {
-      writable: true,
-      configurable: true,
-      value: memoryStorage,
-    });
     delete document.documentElement.dataset.theme;
   });
 
@@ -98,13 +63,6 @@ describe('useWorkbenchTheme', () => {
       configurable: true,
       value: originalMatchMedia,
     });
-    if (originalLocalStorageDescriptor) {
-      Object.defineProperty(
-        window,
-        'localStorage',
-        originalLocalStorageDescriptor
-      );
-    }
   });
 
   it('defaults to system mode and tracks prefers-color-scheme changes', () => {
@@ -149,7 +107,7 @@ describe('useWorkbenchTheme', () => {
 
   it('does not touch localStorage when storageKey is null', () => {
     installMatchMedia(true);
-    const setItemSpy = vi.spyOn(memoryStorage, 'setItem');
+    const setItemSpy = vi.spyOn(window.localStorage, 'setItem');
     const { result } = renderHook(() =>
       useWorkbenchTheme({ storageKey: null })
     );

@@ -7,10 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `useWorkbenchTheme` hook plus SSR-safe `resolveTheme` and `applyWorkbenchTheme` helpers (and `ThemeMode`, `ResolvedTheme`, `UseWorkbenchThemeOptions`, `UseWorkbenchThemeResult` types) for optional `dark` / `light` / `system` theme management.
+- `WorkbenchShell` editor area maximize support (`maximizedPane="editorArea"`) and layout ratio preservation across maximize/restore (`defaultLayout` / `onLayoutChanged`).
+- Repository quality and agent-experience tooling: `knip`, `scripts/check-repo-contracts.mjs` (`npm run check:contracts`), `npm run check:fast`, `llms.txt`, ESLint guardrails blocking legacy `react-resizable-panels` v2 imports, and `.github/workflows/ci.yml`.
+- Published `CHANGELOG.md`, `llms.txt`, and `docs/AGENT_USAGE.md` in the npm package tarball (`package.json` `"files"`).
+
+### Changed
+
+- Streamlined `AGENTS.md` with task-based doc routing and inner-loop commands, slimmed `README.md` to link to `docs/AGENT_USAGE.md` as the single canonical API reference, and aligned `docs/PROJECT_BRIEF.md` and `docs/RELEASING.md`.
+- Decomposed `WorkbenchShell` internal types/layout helpers and extracted dev playground fixtures/styles into `src/playground/`.
+
+### Fixed
+
+- Excluded `src/**/*.test.ts`, `src/App.tsx`, `src/main.tsx`, and `src/playground/**` from `vite-plugin-dts` so test and playground declarations no longer ship in `dist/`.
+- Fixed dev playground `<title>` in `index.html`.
+
 ### Removed
 
 - **Breaking:** Removed unused `--vs-shadow-menu` CSS token from `src/styles/theme.css`.
   - **Migration:** Replace any `var(--vs-shadow-menu)` references or overrides in consuming apps with `var(--vs-shadow-popover)` (already used by `MenuPanel`).
+
+## [0.4.0] - 2026-12-27
 
 ### Fixed
 

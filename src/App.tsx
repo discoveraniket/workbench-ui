@@ -1,32 +1,24 @@
 import { useRef, useState } from 'react';
-import {
-  Columns2,
-  FilePlus,
-  FolderOpen,
-  LayoutGrid,
-  MessageSquare,
-  Plus,
-  Settings,
-  Sparkles,
-  Terminal,
-  UserCircle,
-} from 'lucide-react';
+import { Columns2, LayoutGrid, Plus, Settings, UserCircle } from 'lucide-react';
 import { ActionButton } from './components/ActionButton';
 import { ActivityBar, ActivityBarItem } from './components/ActivityBar';
 import { CollapsibleSection } from './components/CollapsibleSection';
 import { ContextMenu } from './components/ContextMenu';
-import { EditorWatermark } from './components/EditorWatermark';
 import type { MenuEntry } from './components/Menu';
 import { PaneHeader } from './components/PaneHeader';
 import { StatusBar, StatusBarItem } from './components/StatusBar';
 import { TabBar, type TabBarItem } from './components/TabBar';
 import { TitleBarControls } from './components/TitleBarControls';
-import { WelcomePage } from './components/WelcomePage';
 import {
   WorkbenchShell,
   type WorkbenchMaximizedPane,
 } from './components/WorkbenchShell';
 import { useWorkbenchTheme } from './hooks';
+import {
+  EditorEmptyWatermark,
+  PanelLabel,
+  WelcomeDemoContent,
+} from './playground/DemoContent';
 import {
   activityViews,
   bottomTabs,
@@ -35,14 +27,10 @@ import {
   sampleMenuItems,
 } from './playground/fixtures';
 import {
-  iconTextStyle,
-  panelColumnStyle,
-  placeholderLabelStyle,
-} from './playground/styles';
-
-function PanelLabel({ text }: { text: string }) {
-  return <div style={placeholderLabelStyle}>{`<-${text}->`}</div>;
-}
+  getNextRegionState,
+  type PlaygroundRegion,
+} from './playground/shellState';
+import { iconTextStyle, panelColumnStyle } from './playground/styles';
 
 export function App() {
   const [showPrimarySideBar, setShowPrimarySideBar] = useState(true);
@@ -106,49 +94,20 @@ export function App() {
     setMaximizedPane((prev) => (prev === pane ? null : pane));
   };
 
-  const toggleRegion = (region: 'primary' | 'bottom' | 'secondary') => {
-    if (region === 'primary') {
-      if (
-        maximizedPane === 'editorArea' ||
-        maximizedPane === 'secondarySideBar'
-      ) {
-        setMaximizedPane(null);
-        setShowPrimarySideBar(true);
-        return;
-      }
-      setShowPrimarySideBar((prev) => !prev);
-      return;
-    }
-
-    if (region === 'bottom') {
-      if (
-        maximizedPane === 'editorArea' ||
-        maximizedPane === 'secondarySideBar'
-      ) {
-        setMaximizedPane(null);
-        setShowBottomPanel(true);
-        return;
-      }
-      if (maximizedPane === 'bottomPanel') {
-        setMaximizedPane(null);
-        setShowBottomPanel(false);
-        return;
-      }
-      setShowBottomPanel((prev) => !prev);
-      return;
-    }
-
-    if (maximizedPane === 'editorArea') {
-      setMaximizedPane(null);
-      setShowSecondarySideBar(true);
-      return;
-    }
-    if (maximizedPane === 'secondarySideBar') {
-      setMaximizedPane(null);
-      setShowSecondarySideBar(false);
-      return;
-    }
-    setShowSecondarySideBar((prev) => !prev);
+  const toggleRegion = (region: PlaygroundRegion) => {
+    const next = getNextRegionState(
+      {
+        showPrimarySideBar,
+        showBottomPanel,
+        showSecondarySideBar,
+        maximizedPane,
+      },
+      region
+    );
+    setShowPrimarySideBar(next.showPrimarySideBar);
+    setShowBottomPanel(next.showBottomPanel);
+    setShowSecondarySideBar(next.showSecondarySideBar);
+    setMaximizedPane(next.maximizedPane);
   };
 
   const closeBottomPanel = () => {
@@ -338,60 +297,9 @@ export function App() {
           )}
 
           {editorTabs.length === 0 ? (
-            <EditorWatermark
-              items={[
-                {
-                  id: 'welcome',
-                  label: 'Open Welcome',
-                  icon: <Sparkles size={15} />,
-                  shortcut: ['Ctrl', 'Alt', 'I'],
-                  onClick: handleOpenWelcome,
-                },
-                {
-                  id: 'commands',
-                  label: 'Show All Commands',
-                  icon: <Terminal size={15} />,
-                  shortcut: ['Ctrl', 'Shift', 'P'],
-                },
-                {
-                  id: 'settings',
-                  label: 'Open Settings',
-                  icon: <Settings size={15} />,
-                  shortcut: ['Ctrl', ','],
-                },
-              ]}
-            />
+            <EditorEmptyWatermark onOpenWelcome={handleOpenWelcome} />
           ) : activeEditorTab === 'welcome' ? (
-            <WelcomePage
-              title="Workbench UI"
-              subtitle="Generic reusable shell template"
-              startItems={[
-                {
-                  id: 'new',
-                  label: 'New Item...',
-                  icon: <FilePlus size={15} />,
-                },
-                {
-                  id: 'open',
-                  label: 'Open Workspace...',
-                  icon: <FolderOpen size={15} />,
-                },
-              ]}
-              recentEmptyText="No recent items yet."
-              cards={[
-                {
-                  id: 'card-1',
-                  title: 'Getting Started',
-                  description: 'Explore reusable shell primitives and tokens.',
-                  icon: <Sparkles size={16} />,
-                },
-                {
-                  id: 'card-2',
-                  title: 'Layout & Panes',
-                  description: 'Resize, collapse, and configure any region.',
-                  icon: <MessageSquare size={16} />,
-                },
-              ]}
+            <WelcomeDemoContent
               showOnStartup={showOnStartup}
               onShowOnStartupChange={setShowOnStartup}
             />
