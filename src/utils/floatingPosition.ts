@@ -18,7 +18,7 @@ export interface FloatingRect {
   height: number;
 }
 
-/** Input parameters for {@link computeFloatingPosition}. */
+/** Input parameters for `computeFloatingPosition`. */
 export interface ComputeFloatingPositionInput {
   anchorRect?: FloatingRect | null;
   anchorPoint?: FloatingPoint | null;

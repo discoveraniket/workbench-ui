@@ -29,7 +29,7 @@ export interface OverflowMenuProps {
 }
 
 /**
- * Reusable trigger menu backed by {@link ActionButton} and portal-rendered {@link MenuPanel}.
+ * Reusable trigger menu backed by {@link ActionButton} and portal-rendered `MenuPanel`.
  * Never clips inside `overflow: hidden` containers and auto-flips near viewport edges.
  */
 export function OverflowMenu({
